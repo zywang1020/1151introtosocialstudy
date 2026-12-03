@@ -13,7 +13,6 @@ const menuItems = [
 ];
 
 (function initSharedSidebar() {
-  // 1. 自動注入側邊欄收合專用 CSS
   const style = document.createElement("style");
   style.textContent = `
     @media (min-width: 1024px) {
@@ -27,11 +26,9 @@ const menuItems = [
   `;
   document.head.appendChild(style);
 
-  // 2. 偵測目前所在頁面檔名（預設為 index.html）
   const path = window.location.pathname;
   const currentPage = path.substring(path.lastIndexOf("/") + 1) || "index.html";
 
-  // 3. 產生選單項目 HTML
   const navLinksHTML = menuItems.map(item => {
     const isActive = !item.external && currentPage === item.href;
     const tooltip = item.fullTitle || item.title;
@@ -62,7 +59,6 @@ const menuItems = [
     `;
   }).join("");
 
-  // 4. 組合手機版頂部列 + 遮罩 + 左側固定側邊欄
   const sidebarHTML = `
     <!-- 手機版頂部列 -->
     <header class="lg:hidden bg-white border-b border-slate-200 sticky top-0 z-40 px-4 h-14 flex items-center justify-between shadow-sm">
@@ -106,14 +102,12 @@ const menuItems = [
     </aside>
   `;
 
-  // 5. 將選單插入頁面最前方，並套用上次收合狀態
   document.body.insertAdjacentHTML("afterbegin", sidebarHTML);
   if (localStorage.getItem("sidebar-collapsed") === "true") {
     document.getElementById("sidebar").classList.add("collapsed");
   }
 })();
 
-// 全域控制函式
 window.toggleMobileSidebar = function () {
   document.getElementById("sidebar").classList.toggle("-translate-x-full");
   document.getElementById("sidebar-backdrop").classList.toggle("hidden");
