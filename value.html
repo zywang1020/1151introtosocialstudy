@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VALUE 檢核模型｜12/18社會領域課程概論</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans TC', sans-serif; background-color: #F5F3F0; color: #3A3F45; }
+    @media (min-width: 1024px) {
+      #sidebar.collapsed { width: 5rem; }
+      #sidebar.collapsed .sidebar-text { display: none; }
+      #sidebar.collapsed .sidebar-header { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
+      #sidebar.collapsed .sidebar-brand { display: none; }
+      #sidebar.collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+      #sidebar.collapsed #collapse-icon { transform: rotate(180deg); }
+    }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 10px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #CBD5E1; border-radius: 20px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background-color: #94A3B8; }
+
+    @keyframes shimmerRed {
+      0% { background-position: 0% 50%; filter: brightness(1); }
+      50% { background-position: 100% 50%; filter: brightness(1.2) drop-shadow(0px 0px 6px rgba(202, 142, 136, 0.4)); }
+      100% { background-position: 0% 50%; filter: brightness(1); }
+    }
+    @keyframes shimmerGreen {
+      0% { background-position: 0% 50%; filter: brightness(1); }
+      50% { background-position: 100% 50%; filter: brightness(1.2) drop-shadow(0px 0px 6px rgba(126, 166, 152, 0.4)); }
+      100% { background-position: 0% 50%; filter: brightness(1); }
+    }
+    @keyframes floatSlow1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, 30px) scale(1.15); }
+    }
+    @keyframes floatSlow2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-35px, -35px) scale(1.2); }
+    }
+    @keyframes spinSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes streamRight {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes streamLeft {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.7; }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.45; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .verb-highlight {
+      background-size: 200% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      font-weight: 900;
+      display: inline-block;
+      padding-right: 4px;
+    }
+    .verb-red {
+      background-image: linear-gradient(90deg, #CA8E88, #E2B49A, #C56F68, #CA8E88);
+      animation: shimmerRed 2.5s ease-in-out infinite;
+    }
+    .verb-green {
+      background-image: linear-gradient(90deg, #7EA698, #B0D0C5, #5A8F7A, #7EA698);
+      animation: shimmerGreen 2.5s ease-in-out infinite;
+    }
+    .animate-float-1 { animation: floatSlow1 14s ease-in-out infinite; }
+    .animate-float-2 { animation: floatSlow2 18s ease-in-out infinite; }
+    .animate-spin-slow { animation: spinSlow 28s linear infinite; }
+    .animate-stream-r { animation: streamRight 8s linear infinite; }
+    .animate-stream-l { animation: streamLeft 12s linear infinite; }
+    .animate-pulse-glow { animation: pulseGlow 4s ease-in-out infinite; }
+    .animate-pulse-ring { animation: pulseRing 3s ease-out infinite; }
+    .animate-modal-pop { animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- 手機版頂部列 -->
+  <header class="lg:hidden bg-white border-b border-slate-200 sticky top-0 z-40 px-4 h-14 flex items-center justify-between shadow-sm">
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">AI</div>
+      <span class="font-bold text-slate-900 text-base tracking-tight">12/18社會領域課程概論</span>
+    </a>
+    <button onclick="toggleMobileSidebar()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="開啟選單">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </header>
+
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/40 z-40 hidden lg:hidden"></div>
+
+  <!-- 左側可收合側邊選單 -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-all duration-200 ease-in-out shadow-xl lg:shadow-none shrink-0">
+    <div class="sidebar-header p-5 border-b border-slate-100 flex items-center justify-between">
+      <a href="index.html" class="sidebar-brand flex items-center gap-3 overflow-hidden">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">AI</div>
+        <div class="sidebar-text whitespace-nowrap">
+          <span class="font-bold text-slate-900 text-base tracking-tight block leading-snug">12/18社會領域課程概論</span>
+          <span class="text-xs text-slate-500 block">AI 教學資源分享平台</span>
+        </div>
+      </a>
+
+      <button onclick="toggleDesktopCollapse()" title="收合／展開側邊選單" class="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-slate-100 transition">
+        <svg id="collapse-icon" class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
+    </div>
+
+    <!-- 側邊分頁連結目錄 -->
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+      <div class="sidebar-text px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">課程與資源目錄</div>
+
+      <a href="index.html" title="首頁：演講總覽" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">01</span>
+        <span class="sidebar-text whitespace-nowrap">首頁：演講總覽</span>
+      </a>
+
+      <a href="ubd.html" title="UbD 社會領域課程設計" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">02</span>
+        <span class="sidebar-text whitespace-nowrap">UbD 社會領域課程設計</span>
+      </a>
+
+      <a href="tasks.html" title="表現任務靈感菜單" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">03</span>
+        <span class="sidebar-text whitespace-nowrap">表現任務靈感菜單</span>
+      </a>
+
+      <a href="https://poe.com/preview/tqoP7D3olmgSetahpN9v" target="_blank" rel="noopener noreferrer" title="遊戲化知識互動型錄（引用自優履團隊）" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+        <div class="flex items-center gap-3 overflow-hidden">
+          <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">04</span>
+          <span class="sidebar-text truncate">遊戲化知識互動型錄</span>
+        </div>
+        <span class="sidebar-text text-xs text-slate-400 shrink-0 ml-1">↗</span>
+      </a>
+
+      <a href="https://notebook.google.com/notebook/ab7ad810-885a-42ac-a267-1ca75486aec1" target="_blank" rel="noopener noreferrer" title="UbD 課程設計 AI 機器人（NotebookLM）" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+        <div class="flex items-center gap-3 overflow-hidden">
+          <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">05</span>
+          <span class="sidebar-text truncate">UbD 課程設計 AI 機器人</span>
+        </div>
+        <span class="sidebar-text text-xs text-slate-400 shrink-0 ml-1">↗</span>
+      </a>
+
+      <a href="poster.html" title="A1 說課海報生成 Prompt" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">06</span>
+        <span class="sidebar-text whitespace-nowrap">A1 說課海報 Prompt</span>
+      </a>
+
+      <a href="value.html" title="VALUE 檢核模型互動指南" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-indigo-50 text-indigo-700 transition">
+        <span class="w-6 h-6 rounded-md bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">07</span>
+        <span class="sidebar-text whitespace-nowrap">VALUE 檢核模型</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- 右側內容區 -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- 智慧財產權引註聲明橫幅 -->
+    <div class="bg-amber-50 border-b border-amber-200 text-amber-950 px-4 sm:px-8 py-3 text-xs sm:text-sm flex items-start sm:items-center gap-2 z-30">
+      <span class="font-bold shrink-0">⚠️ 智慧財產權引註：</span>
+      <span>本「VALUE 檢核模型」引用自 <strong>國立臺灣師範大學 陳佩英教授計畫團隊與 UNI 優履團隊研發設計</strong>，使用與改作請保留出處引註。</span>
+    </div>
+
+    <!-- 深色擬物玻璃 Header 區塊 -->
+    <header class="pt-14 pb-24 px-4 md:px-8 text-center relative overflow-hidden bg-slate-950 shadow-xl">
+      <!-- 背景動態效果 -->
+      <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 opacity-95"></div>
+        <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px); background-size: 3rem 3rem;"></div>
+        <div class="absolute top-0 left-0 w-1/2 h-1/2 bg-cyan-900/30 rounded-full blur-3xl animate-float-1"></div>
+        <div class="absolute bottom-0 right-0 w-2/3 h-2/3 bg-indigo-900/30 rounded-full blur-3xl animate-float-2"></div>
+        <div class="absolute top-1/4 left-0 h-px w-full bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent animate-stream-r"></div>
+        <div class="absolute top-2/3 left-0 h-px w-full bg-gradient-to-r from-transparent via-purple-500/40 to-transparent animate-stream-l"></div>
+      </div>
+
+      <!-- 語言切換按鈕 -->
+      <div class="relative md:absolute md:top-5 md:right-8 inline-flex items-center gap-1.5 z-20 bg-white/10 p-1.5 rounded-full backdrop-blur-md shadow-sm border border-white/15 mb-6 md:mb-0">
+        <i data-lucide="globe-2" class="w-4 h-4 text-slate-300 ml-2"></i>
+        <button onclick="setLang('zh')" id="btn-lang-zh" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors bg-white/25 text-white shadow-md">中文</button>
+        <button onclick="setLang('en')" id="btn-lang-en" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors text-slate-300 hover:bg-white/10">EN</button>
+        <button onclick="setLang('bi')" id="btn-lang-bi" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition-colors text-slate-300 hover:bg-white/10">中/EN</button>
+      </div>
+
+      <div class="relative z-10 max-w-5xl mx-auto">
+        <div class="flex justify-center items-center gap-3 sm:gap-4 mb-4">
+          <i data-lucide="bot" class="w-9 h-9 sm:w-11 sm:h-11" style="color: #CA8E88;"></i>
+          <h1 id="header-title" class="text-3xl sm:text-5xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-slate-100 to-slate-400">
+            VALUE 檢核模型
+          </h1>
+          <i data-lucide="brain-circuit" class="w-9 h-9 sm:w-11 sm:h-11" style="color: #7EA698;"></i>
+        </div>
+
+        <p id="header-subtitle" class="max-w-3xl mx-auto text-lg sm:text-2xl leading-relaxed mb-8 font-bold text-slate-300">
+          課堂 AI 科技應用與學習檢核指標指南
+        </p>
+
+        <!-- 核心意涵卡片 -->
+        <div class="max-w-4xl mx-auto mb-10 bg-white/5 backdrop-blur-lg p-6 md:p-8 rounded-3xl shadow-2xl border border-white/10 text-left relative overflow-hidden">
+          <h2 id="core-meaning-title" class="text-xl md:text-2xl font-extrabold mb-3 text-slate-100 flex items-center gap-2.5">
+            <i data-lucide="sparkles" class="w-6 h-6 text-amber-400"></i>
+            <span>VALUE 核心意涵</span>
+          </h2>
+          <p id="core-meaning-body" class="text-sm sm:text-base md:text-lg leading-relaxed text-slate-300 font-medium">
+            本模型旨在幫助教育工作者<strong class="text-white bg-white/10 px-1.5 py-0.5 rounded mx-1">驗證檢核 (Validating)</strong> AI與科技 (AI &amp; Tech) 的課堂應用，確保所有設計皆能回歸<strong class="text-white bg-white/10 px-1.5 py-0.5 rounded mx-1">學習本位 (Learning)</strong>，關注真實教學場域的<strong class="text-white bg-white/10 px-1.5 py-0.5 rounded mx-1">課堂實用 (Utility)</strong>，並透過這八大面向，最終評估科技是否真正提升了學生的<strong class="text-white bg-white/10 px-1.5 py-0.5 rounded mx-1">學習效能 (Effectiveness)</strong>。
+          </p>
+        </div>
+
+        <!-- 視覺化動態圓形選單區塊 -->
+        <div class="max-w-4xl mx-auto bg-slate-900/50 backdrop-blur-xl border border-slate-700/50 rounded-3xl p-5 sm:p-10 shadow-2xl relative flex flex-col items-center justify-center">
+          <div class="inline-flex items-center gap-2 text-slate-200 text-xs sm:text-sm font-bold bg-white/10 px-4 py-2 rounded-full border border-white/10 mb-6">
+            <i data-lucide="hand" class="w-4 h-4 animate-bounce text-amber-400"></i>
+            <span id="wheel-hint">V.A.L.U.E. 八大面向請點擊相關字母</span>
+          </div>
+
+          <div id="wheel-container" class="relative w-full max-w-[460px] sm:max-w-[500px] aspect-square flex items-center justify-center mx-auto my-2">
+            <!-- 外圍星空圓盤 -->
+            <div id="starry-disk" class="absolute w-[96%] aspect-square bg-slate-950/90 overflow-hidden rounded-full border border-cyan-500/30 shadow-[0_0_50px_rgba(0,150,255,0.18)]">
+              <div class="absolute -top-10 -left-10 w-64 h-64 bg-cyan-600/30 rounded-full blur-3xl animate-float-1"></div>
+              <div class="absolute bottom-0 right-0 w-72 h-72 bg-purple-600/30 rounded-full blur-3xl animate-float-2"></div>
+              <div class="absolute top-1/2 left-1/2 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl animate-spin-slow"></div>
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-10 animate-pulse-glow">
+                <span class="text-4xl sm:text-6xl font-black tracking-[0.28em] text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 ml-[0.28em]">
+                  V.A.L.U.E.
+                </span>
+              </div>
+            </div>
+
+            <!-- 軌道裝飾線 -->
+            <div class="absolute w-[84%] aspect-square rounded-full border border-white/15 z-20 pointer-events-none"></div>
+
+            <!-- 圓心內容顯示區 -->
+            <div class="absolute z-30 w-[58%] aspect-square bg-slate-900/80 backdrop-blur-md rounded-full shadow-2xl border border-cyan-500/30 flex flex-col items-center justify-center p-3 sm:p-5 text-center overflow-hidden">
+              <div id="pulse-ring" class="absolute w-32 h-32 sm:w-40 sm:h-40 rounded-full border-2 pointer-events-none animate-pulse-ring" style="border-color: #C5A3A3;"></div>
+              <div id="center-icon-box" class="p-2 sm:p-3 rounded-2xl shadow-md border border-white/20 relative z-10 mb-2" style="background-color: #C5A3A3; color: #FFF;">
+                <i id="center-icon" data-lucide="users" class="w-6 h-6 sm:w-8 sm:h-8"></i>
+              </div>
+              <h3 id="center-title" class="font-extrabold text-white text-xs sm:text-sm md:text-base leading-snug relative z-10 px-2" style="text-wrap: balance;">
+                <span class="verb-highlight verb-red">Vivifying</span> Social Learning 促進社會互動與協同學習
+              </h3>
+            </div>
+
+            <!-- 8 個字母節點由 JS 動態生成於此 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部漸層過渡到淺色主體 -->
+      <div class="absolute bottom-0 left-0 right-0 h-14 bg-gradient-to-t from-[#F5F3F0] to-transparent pointer-events-none z-20"></div>
+    </header>
+
+    <!-- 內容卡片網格 Grid -->
+    <main id="cards-grid" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+      <!-- 卡片由 JS 動態渲染 -->
+    </main>
+
+    <!-- 彈出視窗 Modal -->
+    <div id="rat-modal" onclick="closeModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 md:p-6 bg-stone-900/70 backdrop-blur-md">
+      <div onclick="event.stopPropagation()" class="bg-white rounded-[2rem] w-full max-w-5xl overflow-hidden shadow-2xl relative flex flex-col max-h-[90vh] border border-white/20 animate-modal-pop">
+        <div id="modal-header" class="px-6 sm:px-8 py-5 flex justify-between items-start text-white shrink-0 gap-4" style="background-color: #8A9EB5;">
+          <h3 id="modal-title" class="font-bold text-lg sm:text-2xl flex flex-wrap items-center gap-3 tracking-wide leading-snug"></h3>
+          <button onclick="closeModal()" class="p-2 rounded-full hover:bg-white/20 transition-colors shrink-0" aria-label="關閉視窗">
+            <i data-lucide="x" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-8 overflow-y-auto custom-scrollbar">
+          <!-- 數位科技 -->
+          <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+            <div class="shrink-0">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm" style="background-color: #EBF1F6; color: #526D85;">
+                <i data-lucide="laptop" class="w-7 h-7"></i>
+              </div>
+            </div>
+            <div>
+              <h4 id="modal-digital-heading" class="font-bold text-lg sm:text-xl mb-2 tracking-wide" style="color: #3A5266;">數位科技</h4>
+              <div id="modal-digital-body" class="text-base sm:text-lg leading-relaxed text-stone-700 font-medium"></div>
+            </div>
+          </div>
+
+          <div class="w-full h-px bg-stone-200 relative my-4">
+            <div class="absolute left-1/2 -translate-x-1/2 -top-3 bg-white px-3 text-stone-400">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <!-- AI 應用 -->
+          <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+            <div class="shrink-0">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm" style="background-color: #FAEAEC; color: #A54A41;">
+                <i data-lucide="bot" class="w-7 h-7"></i>
+              </div>
+            </div>
+            <div class="w-full">
+              <h4 id="modal-ai-heading" class="font-bold text-lg sm:text-xl mb-4 tracking-wide" style="color: #8A3028;">AI 應用</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="p-5 sm:p-6 rounded-3xl border shadow-sm" style="background-color: #FCF7F3; border-color: #EFDCD0;">
+                  <div class="flex items-center gap-2.5 mb-3" style="color: #965D3C;">
+                    <i data-lucide="user-cog" class="w-6 h-6 shrink-0"></i>
+                    <h5 id="modal-teacher-heading" class="font-extrabold text-base sm:text-lg">老師使用 AI</h5>
+                  </div>
+                  <div id="modal-teacher-body" class="text-base leading-relaxed text-stone-700 font-medium"></div>
+                </div>
+
+                <div class="p-5 sm:p-6 rounded-3xl border shadow-sm" style="background-color: #F0F5F9; border-color: #CFE0EB;">
+                  <div class="flex items-center gap-2.5 mb-3" style="color: #4A6982;">
+                    <i data-lucide="user-check" class="w-6 h-6 shrink-0"></i>
+                    <h5 id="modal-student-heading" class="font-extrabold text-base sm:text-lg">學生使用 AI</h5>
+                  </div>
+                  <div id="modal-student-body" class="text-base leading-relaxed text-stone-700 font-medium"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-6 sm:px-8 py-4 bg-stone-50 border-t border-stone-200 flex justify-end shrink-0">
+          <button id="modal-close-btn" onclick="closeModal()" class="px-7 py-2.5 rounded-xl font-bold text-base tracking-wide transition-colors shadow-sm bg-[#E3DFD9] text-[#555A60] hover:bg-[#D4CFC7] hover:text-[#3A3F45]">
+            關閉
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="py-10 px-4 text-center border-t border-stone-200 mt-8" style="background-color: #F5F3F0; color: #6B727A;">
+      <div class="font-bold tracking-wider text-sm sm:text-base flex flex-wrap items-center justify-center gap-2.5 mb-2">
+        <i data-lucide="brain-circuit" class="w-5 h-5" style="color: #7EA698;"></i>
+        <span>引用自 國立臺灣師範大學 陳佩英教授計畫團隊與 UNI 優履團隊研發設計（2026）</span>
+        <i data-lucide="target" class="w-5 h-5" style="color: #CA8E88;"></i>
+      </div>
+      <p class="text-xs sm:text-sm font-medium opacity-80 mb-2">Empowering Education with AI &amp; Technology.</p>
+      <p id="footer-note" class="text-xs font-medium opacity-65 max-w-3xl mx-auto leading-relaxed">
+        * 本模型核心概念與框架，部分改編與延伸自新加坡南洋理工大學國立教育學院 (NIE) 提出之 K.A.T. (Key Applications of Technology) 模型。
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const valueData = [
+      {
+        id: 1,
+        icon: 'users',
+        title: {
+          zh: '<span class="verb-highlight verb-red">Vivifying</span> Social Learning 促進社會互動與協同學習',
+          en: '<span class="verb-highlight verb-red">Vivifying</span> Social Learning'
+        },
+        subtitle: { zh: "檢核目的：從孤立走向共構", en: "Purpose: From Isolation to Co-construction" },
+        goal: { zh: "確保科技不造成孤立，而是創造更深度的合作共構與社會互動。", en: "Ensure technology does not cause isolation, but creates deeper collaborative co-construction and social interaction." },
+        rat: {
+          R: {
+            label: { zh: "[R] 取代", en: "[R] Replacement" },
+            digital: { zh: "學生將討論移至線上論壇或共編文件，但每個人只默默打自己負責的段落。看似有「數位協作」，但其實完全沒有產生實質的思想交流與共構。", en: "Students move discussions to online forums or co-edited documents, but everyone silently types their own sections. It seems like 'digital collaboration', but there is no substantive exchange of ideas and co-construction." },
+            ai: {
+              teacher: { zh: "【課中】教師直接用 AI 幫各組分配好討論主題與報告大綱，剝奪了小組成員自行協商與決策的互動機會。", en: "[In-class] The teacher directly uses AI to assign discussion topics and report outlines for each group, depriving group members of the opportunity to negotiate and make decisions on their own." },
+              student: { zh: "小組討論時，組員直接用 AI 生成文本貼到共編白板上。不僅沒有同儕對話，連個人層次的思考都被 AI 徹底取代。", en: "During group discussions, members directly use AI to generate text and paste it onto the co-edited whiteboard. Not only is there no peer dialogue, but even individual-level thinking is completely replaced by AI." }
+            }
+          },
+          A: {
+            label: { zh: "[A] 擴增", en: "[A] Amplification" },
+            digital: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：分組效率與精準度】</span>教師使用即時投票或線上測驗數據，快速進行同質或異質的同儕互教 (Peer-tutoring) 分組。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Grouping Efficiency & Precision]</span>Teachers use real-time voting or online quiz data to quickly conduct homogeneous or heterogeneous peer-tutoring grouping.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：資訊收斂與視覺化】</span>【課中】教師將小組在線上白板零散的討論紀錄匯入 AI，快速生成視覺化的「文字雲」或「共識與分歧總結」，引導下一階段的深度討論。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Information Convergence & Visualization]</span>[In-class] The teacher imports the scattered discussion records of the groups on the online whiteboard into AI, quickly generating visual "word clouds" or "consensus and divergence summaries" to guide the next stage of in-depth discussion.' },
+              student: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：小組彙整效率】</span>小組利用具備語意分析功能的 AI 數位白板，快速整理並分類腦力激盪的便利貼，降低彙整資訊的外在認知負荷，將時間留給深度對話。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Group Consolidation Efficiency]</span>Groups use AI digital whiteboards with semantic analysis capabilities to quickly organize and categorize brainstormed sticky notes, reducing the extraneous cognitive load of consolidating information and saving time for in-depth dialogue.' }
+            }
+          },
+          T: {
+            label: { zh: "[T] 轉化", en: "[T] Transformation" },
+            digital: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：跨越物理時空的全球協作】</span>師生使用線上協作空間 (如 Zoom) 連結外部專家，跨越時空共構學科知識。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: Global Collaboration Across Physical Space-Time]</span>Teachers and students use online collaboration spaces (like Zoom) to connect with external experts and co-construct disciplinary knowledge across time and space.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：創造人機混合的社會互動空間】</span>【課前】教師將具備特定知識庫的「客製化 AI 機器人」直接嵌入到小組的聊天群組或共編頻道中，使其成為小組的虛擬成員。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: Creating Human-Machine Hybrid Social Interaction Spaces]</span>[Pre-class] Teachers embed a "customized AI bot" with a specific knowledge base directly into the group\'s chat group or co-editing channel, making it a virtual member of the group.' },
+              student: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：透明化的人機協作與同儕觀摩】</span>小組不僅能與該 AI 互動，整個小組還能「看見彼此如何使用機器人與提問的情形並給予回饋」。組員進而互相觀摩並優化彼此的提問策略，達成深度的「人-人-機」協同學習。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: Transparent Human-Machine Collaboration & Peer Observation]</span>The group can not only interact with the AI, but the whole group can also "see how each other uses the bot and ask questions and give feedback." Members then observe and optimize each other\'s questioning strategies, achieving deep "human-human-machine" collaborative learning.' }
+            }
+          }
+        }
+      },
+      {
+        id: 2,
+        icon: 'brain-circuit',
+        title: {
+          zh: '<span class="verb-highlight verb-green">Activating</span> Metacognition 深化後設認知與防範大腦外包',
+          en: '<span class="verb-highlight verb-green">Activating</span> Metacognition'
+        },
+        subtitle: { zh: "檢核目的：拒絕思考代工", en: "Purpose: Reject Cognitive Outsourcing" },
+        goal: { zh: "引導自我監控，防止學生將思考與批判過程「大腦外包」給 AI。", en: "Guide self-monitoring to prevent students from 'outsourcing' their thinking and critical processes to AI." },
+        rat: {
+          R: {
+            label: { zh: "[R] 取代", en: "[R] Replacement" },
+            digital: { zh: "教師將紙本反思單轉為線上表單，學生只是填寫表面的滿意度分數，對自我認知歷程的監控並未深化。", en: "The teacher converts paper reflection sheets into online forms. Students merely fill out superficial satisfaction scores; monitoring of their own cognitive processes is not deepened." },
+            ai: {
+              teacher: { zh: "【課後】教師直接使用 AI 的摘要功能一鍵總結學生繳交的學習單，只看 AI 給出的結論，未真實檢視學生思考的脈絡。", en: "[Post-class] The teacher directly uses AI's summary function to generate a one-click conclusion of submitted worksheets, looking only at the AI's results without genuinely examining the students' thought processes." },
+              student: { zh: "撰寫學科報告時，直接使用具備全自動潤飾功能的 AI 一鍵套用所有修改。看似完成作業，但大腦完全外包，失去反思「為什麼錯」的機會。", en: "When writing academic reports, directly using fully automated AI proofreading to apply all changes with one click. It seems like the assignment is done, but the brain is completely outsourced, losing the opportunity to reflect on 'why it was wrong'." }
+            }
+          },
+          A: {
+            label: { zh: "[A] 擴增", en: "[A] Amplification" },
+            digital: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：思維具象化與修改彈性】</span>學生使用數位心智圖隨時更新自己的筆記，將抽象思維具象化以利自我檢視。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Visualizing Thinking & Flexibility]</span>Students use digital mind maps to update their notes anytime, visualizing abstract thinking to facilitate self-examination.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：多元反思素材的產出效率】</span>【課前】教師利用 AI 生成多種不同思考路徑與易犯錯誤的「範例解答」，在課堂上讓學生用來對比、檢視自己的思路。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Production Efficiency of Reflection Materials]</span>[Pre-class] The teacher uses AI to generate "sample answers" with various thinking paths and common mistakes, allowing students to compare and examine their own logic in class.' },
+              student: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：自我監控的客觀鏡子】</span>學生將自己歸納的「論證草稿」輸入具備長文本理解的 AI（如 NotebookLM）。藉由 AI 萃取的客觀架構，盤點自己邏輯推論的盲點。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Objective Mirror for Self-Monitoring]</span>Students input their synthesized "argument drafts" into AI with long-text understanding (e.g., NotebookLM). Using the objective structure extracted by AI, they take inventory of blind spots in their logical reasoning.' }
+            }
+          },
+          T: {
+            label: { zh: "[T] 轉化", en: "[T] Transformation" },
+            digital: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從單次作業轉為長期成長軌跡追蹤】</span>學生使用數位學習歷程平台（e-Portfolio）長期記錄軌跡，主動採取步驟推動學習前進，反思一整學期的思維轉變。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Single Assignments to Long-Term Tracking]</span>Students use digital e-Portfolio platforms to record their trajectory long-term, proactively taking steps to advance their learning and reflecting on their mindset shifts over the semester.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：AI 從解答機轉為提問教練】</span>【課前】教師將 AI 機器人加上「蘇格拉底提問」指令設定，強制規定 AI 只能反問、提供線索，絕對不能直接給出最終解答。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: AI from Answer Machine to Questioning Coach]</span>[Pre-class] The teacher equips the AI bot with "Socratic Questioning" instructions, strictly mandating that the AI can only ask questions and provide clues, and absolutely cannot give the final answer directly.' },
+              student: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：評量核心從最終答案轉為自我修正歷程】</span>學生必須與 AI 進行來回辯證（如 CER 論證）。交出這段「發現自己邏輯漏洞並修正」的完整對話歷程截圖 (Prompt History) 作為評量核心。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: Assessment Core from Final Answer to Self-Correction Process]</span>Students must engage in back-and-forth dialectics with AI (e.g., CER argumentation). Submitting this complete prompt history of "discovering and correcting one\'s own logical loopholes" serves as the core of the assessment.' }
+            }
+          }
+        }
+      },
+      {
+        id: 3,
+        icon: 'target',
+        title: {
+          zh: '<span class="verb-highlight verb-red">Learning</span> through Inquiry &amp; Feedback 評估探究歷程與實質回饋',
+          en: '<span class="verb-highlight verb-red">Learning</span> through Inquiry &amp; Feedback'
+        },
+        subtitle: { zh: "檢核目的：重視歷程非速求答案", en: "Purpose: Value Process Over Quick Answers" },
+        goal: { zh: "重視教與學的探究思考歷程，不再只是快速求得單一解答，而是評估學生的探究與思考過程。", en: "Emphasize the inquiry and thinking process of teaching and learning, evaluating students' exploratory processes rather than just seeking quick, single answers." },
+        rat: {
+          R: {
+            label: { zh: "[R] 取代", en: "[R] Replacement" },
+            digital: { zh: "教師使用具備學習進度熱點圖自動批改選擇題。若只看最終分數，忽略學生選錯的迷思過程，就失去了評量本質。", en: "The teacher uses online systems with heatmaps to auto-grade multiple-choice questions. If only looking at final scores and ignoring the misconception process of incorrect choices, the essence of assessment is lost." },
+            ai: {
+              teacher: { zh: "【課後】教師將學生的申論題全數丟給 AI 自動評分，只將最終數字分數給學生，缺乏針對探究歷程的實質反饋。", en: "[Post-class] The teacher throws all student essays to AI for automated grading, giving only the final numeric score to students, lacking substantive feedback on the inquiry process." },
+              student: { zh: "遇到不會的題目，直接使用具備影像辨識求解功能的 AI，只為了抄下最終正確解答。看似完成評量，實際上跳過了探究歷程。", en: "When encountering difficult problems, directly using AI with image recognition solving features just to copy the final correct answer. It seems like the assessment is completed, but the inquiry process is skipped." }
+            }
+          },
+          A: {
+            label: { zh: "[A] 擴增", en: "[A] Amplification" },
+            digital: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：即時回饋與容錯機制】</span>提供具備漸進式測驗與重答機制的線上平台，讓學生根據初步回饋及時修正行為，體驗試誤學習。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Immediate Feedback & Fault Tolerance]</span>Provide online platforms with progressive quizzes and retry mechanisms, allowing students to promptly correct behaviors based on preliminary feedback and experience trial-and-error learning.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：批量診斷與回饋結構化】</span>【課後】教師使用 AI 批量讀取學生草稿，產出「班級共同邏輯盲點分析」，將冗長回饋條列結構化，精準引導下一次教學。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Batch Diagnosis & Feedback Structuring]</span>[Post-class] The teacher uses AI to batch-read student drafts, producing a "Class Common Logical Blind Spot Analysis," structuring lengthy feedback into bullet points to precisely guide the next lesson.' },
+              student: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：個人化建議的即時性與精準度】</span>學生使用具備分析功能的 AI 評估機器人。例如：利用「發音評估機器人」即時檢測學生的英文口說並給予發音回饋。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Immediacy & Precision of Personalized Advice]</span>Students use AI assessment bots with analytical capabilities. For example, using a "Pronunciation Assessment Bot" to instantly check English speaking and give feedback.' }
+            }
+          },
+          T: {
+            label: { zh: "[T] 轉化", en: "[T] Transformation" },
+            digital: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從單一紙筆測驗轉為多元素養展現】</span>學生運用多媒體工具產出數位海報或資訊圖表，展現高階的資訊統整、判斷與跨域素養。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Single Paper Tests to Diverse Literacy Displays]</span>Students use multimedia tools to produce digital posters or infographics, demonstrating high-level information integration, judgment, and cross-disciplinary literacy.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：評估標準從產出結果轉為探究提問力】</span>【課前/中】教師轉變評量標的，不再只評分容易由 AI 生成的最終報告，而是設計一份「評量學生如何向 AI 提問 (Prompting)」的專屬尺規。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: Assessment Standard from Outcome to Questioning Ability]</span>[Pre/In-class] The teacher shifts the assessment target. Instead of grading final reports easily generated by AI, they design a specific rubric to "assess how students prompt the AI."' },
+              student: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從被動應答轉為人機協作的批判者】</span>學生與 AI 協作學科專案，必須提交「對話紀錄 (Prompt History)」，證明自己能不斷追問、質疑 AI 給的假訊息，展現批判與探究歷程。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Passive Responder to Human-Machine Critical Collaborator]</span>Collaborating with AI on projects, students must submit their "Prompt History" to prove they can continuously interrogate and question false information given by AI, demonstrating their critical and inquiry process.' }
+            }
+          }
+        }
+      },
+      {
+        id: 4,
+        icon: 'network',
+        title: {
+          zh: '<span class="verb-highlight verb-green">Unfolding</span> Guided Scaffolding 搭建引導思考的動態鷹架',
+          en: '<span class="verb-highlight verb-green">Unfolding</span> Guided Scaffolding'
+        },
+        subtitle: { zh: "檢核目的：引導而非直給解答", en: "Purpose: Guide Rather Than Give Answers" },
+        goal: { zh: "動態提供認知支持，調節解題時的認知負荷，陪著學生思考，避免直接給出最終答案。", en: "Dynamically provide cognitive support, regulate cognitive load during problem-solving, accompany students in thinking, and avoid directly giving final answers." },
+        rat: {
+          R: {
+            label: { zh: "[R] 取代", en: "[R] Replacement" },
+            digital: { zh: "在數位問答題中直接附上「預先填好的句子開頭」或靜態解答連結。這只是把解答本數位化，並未真正搭建引導思考的動態鷹架。", en: "Directly attaching 'pre-filled sentence starters' or static answer links in digital Q&A. This is merely digitizing the answer key, not truly building dynamic scaffolds to guide thinking." },
+            ai: {
+              teacher: { zh: "【課前】教師用 AI 一鍵生成了巨量的「學科專有名詞補充資料」直接塞給學生，缺乏結構化引導，反而暴增學生的外在認知負荷。", en: "[Pre-class] The teacher uses AI to one-click generate massive amounts of 'subject terminology supplements' and force-feeds them to students, lacking structured guidance and instead exploding students' extraneous cognitive load." },
+              student: { zh: "閱讀艱澀文本時使用 AI 懸浮翻譯套件，滑鼠一指直接顯示母語。看似提供支持，實際上直接給出結果，剝奪了推敲語意的機會。", en: "Using AI hover-translation extensions when reading difficult texts, showing the native language immediately upon mouse hover. It seems like support, but actually gives the result directly, depriving the opportunity to deduce meaning." }
+            }
+          },
+          A: {
+            label: { zh: "[A] 擴增", en: "[A] Amplification" },
+            digital: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：鷹架提取的彈性與自主性】</span>在教學影片中加入互動問答或可點擊的折疊提示，讓學生依據自身準備度彈性存取鷹架。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Flexibility & Autonomy in Scaffold Retrieval]</span>Adding interactive Q&A or clickable collapsible hints to instructional videos, allowing students to flexibly access scaffolds based on their readiness.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：文本難度拆解與改寫效率】</span>【課前】教師利用 AI 將複雜的長篇文本，自動拆解並改寫為三個不同難度的漸進式閱讀文本，作為課堂上的分層閱讀鷹架。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Text Difficulty Disassembly & Rewriting Efficiency]</span>[Pre-class] The teacher uses AI to automatically disassemble and rewrite complex, long texts into three progressive reading texts of varying difficulties, serving as tiered reading scaffolds in class.' },
+              student: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：步驟拆解的即時支持】</span>學生遇到複雜運算題時，使用 AI 解題引擎列出固定的步驟拆解，按部就班對照，有效降低解題時的內在認知負荷。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Immediate Support for Step Breakdown]</span>When encountering complex calculation problems, students use AI solving engines to list fixed step breakdowns, comparing them step-by-step, effectively reducing intrinsic cognitive load during problem-solving.' }
+            }
+          },
+          T: {
+            label: { zh: "[T] 轉化", en: "[T] Transformation" },
+            digital: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從靜態提供轉為數據驅動的動態介入】</span>利用具備引導學習模式的自適應系統 (ALS)，當系統偵測學生連續答錯時，才動態跳出基礎影片或降級題目的提示鷹架。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Static Provision to Data-Driven Dynamic Intervention]</span>Using Adaptive Learning Systems (ALS) with guided learning modes; only when the system detects consecutive incorrect answers does it dynamically pop up foundational videos or downgraded question hints as scaffolds.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：教師從單向講授轉為設計動態 AI 鷹架】</span>【課中】教師導入具備互動引導功能的「作文機器人」來教導學生如何修辭與寫作。教師不直接批改或給予範文，而是引導學生與機器人對話，由 AI 動態提供寫作與修辭的鷹架。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: Teacher from One-Way Lecturing to Designing Dynamic AI Scaffolds]</span>[In-class] The teacher introduces an interactive "Essay Bot" to teach rhetoric and writing. Instead of directly grading or giving templates, the teacher guides students to converse with the bot, letting AI dynamically provide writing and rhetoric scaffolds.' },
+              student: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從依賴外在鷹架轉為自主搭建與褪除鷹架】</span>學生指令 AI 提供對話式引導：「請引導我優化這段作文的修辭，不要直接代寫」。當學生理解或掌握技巧後，AI 自然減少提示（達成鷹架動態褪除）。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Relying on External Scaffolds to Autonomous Scaffolding & Fading]</span>Students instruct AI to provide conversational guidance: "Please guide me in optimizing the rhetoric of this essay, do not write it for me." As the student grasps the skill, AI naturally reduces hints (achieving dynamic scaffold fading).' }
+            }
+          }
+        }
+      },
+      {
+        id: 5,
+        icon: 'lightbulb',
+        title: {
+          zh: '<span class="verb-highlight verb-red">Eliciting</span> Conceptual Change 釐清深層迷思與概念改變',
+          en: '<span class="verb-highlight verb-red">Eliciting</span> Conceptual Change'
+        },
+        subtitle: { zh: "檢核目的：突破深層認知盲點", en: "Purpose: Breakthrough Deep Cognitive Blind Spots" },
+        goal: { zh: "透過多模態特徵（視覺化、動態模擬），幫助學生突破深層的認知框架與迷思概念。", en: "Help students break through deep cognitive frameworks and misconceptions through multimodal features (visualization, dynamic simulation)." },
+        rat: {
+          R: {
+            label: { zh: "[R] 取代", en: "[R] Replacement" },
+            digital: { zh: "老師用電腦播放現成的 2D 動畫影片取代黑板畫圖。學生依然是單向接收，沒有動手操作，難以引發深層的認知衝突。", en: "The teacher plays ready-made 2D animation videos on a computer instead of drawing on the chalkboard. Students are still passively receiving without hands-on operation, making it hard to trigger deep cognitive conflict." },
+            ai: {
+              teacher: { zh: "【課前】教師使用 AI 簡報生成工具一鍵產出包含抽象文字的投影片。本質上仍是傳統的單向講述，無法幫助解構迷思與概念改變。", en: "[Pre-class] The teacher uses AI presentation tools to generate text-heavy slides with one click. Essentially, it remains traditional one-way lecturing, unable to help deconstruct misconceptions and drive conceptual change." },
+              student: { zh: "學生用 AI 生成標準文字答案來應付老師的提問，大腦從頭到尾都沒有經歷「原有概念被挑戰」的認知衝突。", en: "Students use AI to generate standard text answers to deal with the teacher's questions. From start to finish, the brain never experiences the cognitive conflict of 'original concepts being challenged'." }
+            }
+          },
+          A: {
+            label: { zh: "[A] 擴增", en: "[A] Amplification" },
+            digital: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：變數操作的即時視覺反饋】</span>學生操作具備參數調整與即時數據反饋的互動式數位模擬平台，親自改變變數並識別概念的關鍵特徵與模式。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Immediate Visual Feedback on Variable Manipulation]</span>Students operate interactive digital simulation platforms with parameter adjustments and real-time data feedback, personally changing variables to identify key features and patterns of concepts.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：多模態資訊轉譯的效率】</span>【課中】各科教師使用 AI 將複雜文本「轉譯為多模態結構」。例如：自然科將物理變化轉為「對比表格」；社會科將歷史脈絡轉為「時間軸架構」。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Efficiency of Multimodal Information Translation]</span>[In-class] Teachers use AI to "translate complex text into multimodal structures." For example: Science turns physical changes into "comparison tables"; Social Studies turns historical contexts into "timelines".' },
+              student: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：特徵比對與查核速度】</span>學生運用數位畫筆標註特徵，並使用 AI 圖像識別工具瞬間將學科法則進行比對查核，加速理解知識的結構差異。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Speed of Feature Comparison & Fact-Checking]</span>Students use digital pens to annotate features and use AI image recognition tools to instantly verify disciplinary rules, accelerating the understanding of structural differences in knowledge.' }
+            }
+          },
+          T: {
+            label: { zh: "[T] 轉化", en: "[T] Transformation" },
+            digital: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從抽象文字轉為沉浸式具象體驗】</span>學生利用實體操作結合數位紀錄，或使用 AR/VR 沉浸式模擬，探索過去無法觀察的系統機制，經歷真實的認知體驗。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Abstract Text to Immersive Concrete Experience]</span>Students use physical operations combined with digital recording, or AR/VR immersive simulations, to explore previously unobservable system mechanisms and undergo authentic cognitive experiences.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從依賴現成教具轉為自主開發專屬概念 App】</span>【課前/中】教師利用具備程式碼生成功能的 AI 工具，直接創作出一個「客製化的互動式學習 App 或動態模擬器」，讓學生在課堂上親自操作變數來解構迷思。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Relying on Ready-Made Props to Developing Custom Concept Apps]</span>[Pre/In-class] Using AI with code generation capabilities, the teacher directly creates a "customized interactive learning App or dynamic simulator", allowing students to operate variables and deconstruct myths.' },
+              student: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從被動接受正例轉為主動生成反例重建概念】</span>面對根深蒂固的迷思，引導學生使用 AI 生成模型產出極端圖像或多模態文本。透過 AI 生成的強烈「視覺化反例」迫使經歷認知衝突並重建概念。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Passively Accepting Positive Examples to Proactively Generating Counterexamples]</span>Facing deep-rooted misconceptions, students are guided to use AI generative models to produce extreme images or multimodal texts. These intense AI-generated "visual counterexamples" force them to experience cognitive conflict and rebuild concepts.' }
+            }
+          }
+        }
+      },
+      {
+        id: 6,
+        icon: 'sparkles',
+        title: {
+          zh: '<span class="verb-highlight verb-red">Embedding</span> in Real Contexts 連結真實情境與激發動機',
+          en: '<span class="verb-highlight verb-red">Embedding</span> in Real Contexts'
+        },
+        subtitle: { zh: "檢核目的：激發內在學習熱情", en: "Purpose: Inspire Intrinsic Passion for Learning" },
+        goal: { zh: "賦權學生連結真實世界，引發真實且持久的內在學習動力。", en: "Empower students to connect with the real world, sparking authentic and lasting intrinsic motivation to learn." },
+        rat: {
+          R: {
+            label: { zh: "[R] 取代", en: "[R] Replacement" },
+            digital: { zh: "教師使用數位班級經營軟體給予虛擬點數。這只是把實體貼紙數位化，學生的學習依舊停留在短暫的「外在動機」。", en: "The teacher uses digital classroom management software to give virtual points. This merely digitizes physical stickers; student learning still lingers on short-lived 'extrinsic motivation'." },
+            ai: {
+              teacher: { zh: "【課後】教師設定 AI 系統，當學生答對題目時自動觸發罐頭式的鼓勵語音。這類表面的數位回饋難以喚起解決真實困難的內在熱情。", en: "[Post-class] The teacher sets up an AI system that automatically triggers canned encouraging voice clips when students answer correctly. Such superficial digital feedback struggles to evoke intrinsic passion for solving real difficulties." },
+              student: { zh: "學生單純為了獲得虛擬徽章而猛刷簡單題目，遇到難題依然放棄，學習動機並未內化。", en: "Students purely grind simple questions to earn virtual badges, still giving up when facing difficult problems. Learning motivation is not internalized." }
+            }
+          },
+          A: {
+            label: { zh: "[A] 擴增", en: "[A] Amplification" },
+            digital: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：任務拆解的遊戲化包裝】</span>運用具備條件式分支跳轉功能的線上表單，設計數位密室逃脫，將龐大的運算任務拆解成小關卡，並在節點給予鼓勵提升勝任感。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Gamified Packaging of Task Breakdown]</span>Using online forms with conditional branching to design digital escape rooms, breaking down massive calculation tasks into small levels, and providing encouragement at nodes to enhance the sense of competence.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：情境設計的在地化與客製化】</span>【課前】教師輸入學生的在地背景與興趣，請 AI 快速生成具有故事性與真實情境的「專屬解謎任務單」。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Localization & Customization of Context Design]</span>[Pre-class] The teacher inputs students\' local backgrounds and interests, asking AI to quickly generate a "customized puzzle worksheet" with a storyline and authentic context.' },
+              student: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：跨模態創作的趣味與成就感】</span>學生將學習到的枯燥「知識節點」，透過 AI 進行跨模態轉換創作。例如：將歷史事件輸入 AI 繪圖模型變成連環漫畫；大幅提升產出作業的成就感與動機。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Fun & Sense of Achievement in Cross-Modal Creation]</span>Students take boring "knowledge nodes" they\'ve learned and use AI for cross-modal creative transformation. For example: inputting historical events into AI drawing models to make comic strips, vastly boosting motivation and the sense of achievement.' }
+            }
+          },
+          T: {
+            label: { zh: "[T] 轉化", en: "[T] Transformation" },
+            digital: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從課堂虛擬作業轉為真實世界的影響力行動】</span>鼓勵學生將學習成果與真實世界的議題結合，並透過專案連線平台實際進行「實體裝置或倡議行動」的跨國展出，培養主權感。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Virtual Class Assignments to Real-World Impact Actions]</span>Encouraging students to combine learning outcomes with real-world issues, actually executing transnational exhibitions of "physical installations or advocacy actions" via project networking platforms, cultivating a sense of agency.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從單純解題轉為沉浸式真實角色扮演】</span>【課前】教師建立一個連結真實議題的 AI 模擬環境，設定 AI 為利害關係人，讓學生擔任解決問題的專案經理。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Simple Problem-Solving to Immersive Authentic Roleplaying]</span>[Pre-class] The teacher builds an AI simulation environment linked to a real-world issue, sets the AI as a stakeholder, and lets the students act as project managers solving the problem.' },
+              student: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從依賴外在獎勵轉為內在韌性與情感支持】</span>學生專案受挫時，與具備高情商語氣模擬的 AI 機器人對話。AI 會根據學生的探索給予客製化、帶有同理心的激勵，促進堅持的韌性。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Relying on Extrinsic Rewards to Inner Resilience & Emotional Support]</span>When facing project setbacks, students converse with an AI bot equipped with high-EQ tone simulation. The AI provides customized, empathetic encouragement based on the student\'s exploration, promoting resilience to persist.' }
+            }
+          }
+        }
+      },
+      {
+        id: 7,
+        icon: 'compass',
+        title: {
+          zh: '<span class="verb-highlight verb-red">Enabling</span> Adaptive Pathways 提供自適應的個人化路徑',
+          en: '<span class="verb-highlight verb-red">Enabling</span> Adaptive Pathways'
+        },
+        subtitle: { zh: "檢核目的：打造專屬學習節奏", en: "Purpose: Create Exclusive Learning Tempos" },
+        goal: { zh: "提供非線性選擇，培養學生的自主學習能力與學習代理權。", en: "Provide non-linear choices, cultivating students' self-directed learning abilities and learning agency." },
+        rat: {
+          R: {
+            label: { zh: "[R] 取代", en: "[R] Replacement" },
+            digital: { zh: "教師在具備資源庫選單的學習平台上放滿 PDF 讓學生「自主選擇」。但缺乏結構，學生往往隨機點擊或不知所措，並未達成有效個人化。", en: "The teacher fills a learning platform's resource menu with PDFs for students to 'choose independently.' But lacking structure, students often click randomly or feel overwhelmed, failing to achieve effective personalization." },
+            ai: {
+              teacher: { zh: "【課前】教師請 AI 搜尋了幾十支相關影片連結直接丟給學生，沒有分類與引導，學生依然無法找到適合自己的路徑。", en: "[Pre-class] The teacher asks AI to search for dozens of related video links and throws them directly at students. Without categorization and guidance, students still cannot find paths suitable for themselves." },
+              student: { zh: "學生被動地被影音平台的 AI 推薦演算法牽著走，系統推什麼就看什麼，逐漸落入資訊同溫層，並未培養真正的學習代理權 (Agency)。", en: "Students passively follow the AI recommendation algorithms of video platforms, watching whatever the system pushes. They gradually fall into echo chambers, failing to cultivate true learning agency." }
+            }
+          },
+          A: {
+            label: { zh: "[A] 擴增", en: "[A] Amplification" },
+            digital: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：路徑分流的自動化】</span>利用線上表單的條件式跳轉，讓學生根據答題結果自動進入不同的基礎或進階任務路徑。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Automation of Path Branching]</span>Using conditional branching in online forms to let students automatically enter different foundational or advanced task paths based on their quiz results.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：差異化派發的精準與效率】</span>【課後】利用具備數據分析與自動派發任務功能的 AI 自適應平台，依據全班錯誤類型，自動派發基礎、核心、延伸三種不同路徑任務。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Precision & Efficiency of Differentiated Dispatch]</span>[Post-class] Using AI adaptive platforms with data analysis and auto-dispatch features to automatically assign foundational, core, or extension task paths based on the class\'s error types.' },
+              student: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：資訊顆粒度的自主掌控】</span>學生面對長篇文章或複雜文本，使用 AI 文本摘要功能，指令 AI：「幫我整理成符合我程度的摘要」，自主決定資訊的顆粒度與吸收節奏。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Autonomous Control of Information Granularity]</span>Facing long articles or complex texts, students use AI text summarization, instructing the AI: "Help me summarize this to fit my level," autonomously deciding the granularity of information and their absorption tempo.' }
+            }
+          },
+          T: {
+            label: { zh: "[T] 轉化", en: "[T] Transformation" },
+            digital: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從統一課綱轉為自主定義學習目標】</span>學生在專題式學習 (PBL) 中，利用網路搜尋與數位資料庫，自主界定專案的研究範疇與參數。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Unified Syllabus to Self-Defined Learning Goals]</span>In Project-Based Learning (PBL), students use internet searches and digital databases to autonomously define the research scope and parameters of their projects.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：教師從知識傳遞者轉為學習合約的引導教練】</span>【課中】教師退居幕後擔任引導者，協助學生檢視他們與 AI 探究引擎共同擬定的「個人化學習合約與進度」。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: Teacher from Knowledge Transmitter to Learning Contract Guiding Coach]</span>[In-class] The teacher steps back to act as a guide, helping students review the "Personalized Learning Contract and Progress" they co-drafted with the AI inquiry engine.' },
+              student: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從被動接收推薦轉為主導無限延伸的探究網絡】</span>學生使用具備即時網路搜尋與追問引導功能的 AI 探究引擎進行研究。AI 根據探究方向提供精準的「後續延伸追問建議」，學生完全主導學習路徑。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Passively Receiving Recommendations to Leading Infinitely Expanding Inquiry Networks]</span>Students conduct research using AI inquiry engines with real-time web search and follow-up question guidance. The AI provides precise "follow-up inquiry suggestions" based on the research direction; the student completely leads the learning path.' }
+            }
+          }
+        }
+      },
+      {
+        id: 8,
+        icon: 'layers',
+        title: {
+          zh: '<span class="verb-highlight verb-red">Embracing</span> Universal Design 實踐包容設計與差異化',
+          en: '<span class="verb-highlight verb-red">Embracing</span> Universal Design'
+        },
+        subtitle: { zh: "檢核目的：彈性滿足不同需求", en: "Purpose: Flexibly Meet Diverse Needs" },
+        goal: { zh: "彈性調整內容、過程與產出，落實多模態輸入與輸出的通用設計 (UDL)，滿足不同起點需求。", en: "Flexibly adjust content, process, and product. Implement Universal Design for Learning (UDL) with multimodal inputs and outputs to meet the needs of different starting points." },
+        rat: {
+          R: {
+            label: { zh: "[R] 取代", en: "[R] Replacement" },
+            digital: { zh: "老師將同一份測驗原封不動轉成 PDF 與線上表單兩種格式，號稱「差異化」，但內容難度與評量標準完全一樣，無法滿足不同起點的需求。", en: "The teacher converts the same test exactly into PDF and online form formats, claiming it as 'differentiation.' However, the content difficulty and grading standards are completely identical, failing to meet the needs of different starting points." },
+            ai: {
+              teacher: { zh: "【課中】教師請特教生使用 AI 文字轉語音工具 (TTS) 聽完整篇艱澀的學科文章。改變了傳遞媒介，但文本本身過高的認知負荷完全沒有被簡化。", en: "[In-class] The teacher asks special education students to use AI Text-to-Speech (TTS) tools to listen to a full, difficult academic article. The medium of delivery changed, but the excessively high cognitive load of the text itself was not simplified at all." },
+              student: { zh: "學生被動聽 AI 朗讀，無法針對不懂的單字進行語意層次的調整或簡化，閱讀障礙依然存在。", en: "Students passively listen to AI dictation, unable to adjust or simplify unknown words at the semantic level. The reading barrier still exists." }
+            }
+          },
+          A: {
+            label: { zh: "[A] 擴增", en: "[A] Amplification" },
+            digital: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：測驗難度的動態適應】</span>測驗時使用具備根據答對率動態調整下一題難度 (Adaptive) 的診斷測驗系統，將學生分派至不同的學習任務區塊。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Dynamic Adaptation of Test Difficulty]</span>During testing, using diagnostic testing systems that dynamically adjust the difficulty of the next question based on the correct rate (Adaptive), assigning students to different learning task blocks.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：多模態通用設計 (UDL) 的落實效率】</span>【課前】各科教師利用 AI 進行「素材多模態翻譯」。例如：針對視覺型學生，AI 一鍵將長文轉為「資訊圖表架構」；針對聽覺型或新住民學生，AI 產出附帶母語口音說明的「專屬語音導讀腳本」，有效消弭吸收門檻。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Implementation Efficiency of Multimodal UDL]</span>[Pre-class] Teachers use AI for "multimodal material translation." For example: For visual learners, AI turns long texts into "infographic frameworks" with one click; for auditory learners or new immigrants, AI produces "exclusive audio guide scripts" with native accent explanations, effectively eliminating absorption barriers.' },
+              student: { zh: '<span class="font-extrabold text-emerald-800 mr-1">【增強：個人化成就感的即時建立】</span>學生根據自身的準備度，在 AI 測驗系統中接受動態調整難度的題目，在適合自己的程度中建立勝任感。', en: '<span class="font-extrabold text-emerald-800 mr-1">[Amplification: Immediate Establishment of Personalized Achievement]</span>Based on their own readiness, students receive dynamically adjusted questions in the AI testing system, building a sense of competence at a level suitable for them.' }
+            }
+          },
+          T: {
+            label: { zh: "[T] 轉化", en: "[T] Transformation" },
+            digital: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從單一標準產出轉為發揮個人優勢的多元展現】</span>運用多媒體學習歷程平台，讓不同優勢的學生用不同形式（錄音、繪圖、文字）繳交同一份作業來展示學習成果。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Single Standard Output to Diverse Displays Leveraging Personal Strengths]</span>Using multimedia portfolio platforms, allowing students with different strengths to submit the same assignment in different formats (audio, drawing, text) to showcase their learning outcomes.' },
+            ai: {
+              teacher: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從單一教材轉為無縫接軌的差異化素材庫】</span>【課前】教師使用 AI 依據受眾特徵動態改寫教材。面對同一份艱澀課文瞬間生成：特教生「圖文配對簡化版」、一般生「標準版」、資優生「大數據分析延伸版」，無障礙達成相同目標。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Single Material to Seamlessly Differentiated Material Library]</span>[Pre-class] The teacher uses AI to dynamically rewrite materials based on audience characteristics. Facing the same difficult text, it instantly generates: a "simplified text-image matching version" for special ed students, a "standard version" for regular students, and a "big data analysis extended version" for gifted students, achieving the same goal without barriers.' },
+              student: { zh: '<span class="font-extrabold text-red-800 mr-1">【轉型：從受限單一能力轉為 AI 賦能的無障礙跨模態創作】</span>學生運用 AI 進行「跨模態轉換表達」展現優勢。例如：書寫有障礙的學生用語音 AI 產出專題 Podcast 影片；藝術傾向的學生將學科知識節點變成連環漫畫或互動式小遊戲，徹底突破傳統紙筆評量的框架。', en: '<span class="font-extrabold text-red-800 mr-1">[Transformation: From Limited Single Ability to AI-Empowered Barrier-Free Cross-Modal Creation]</span>Students use AI for "cross-modal conversion expression" to show their strengths. For example: a student with a writing disability uses voice AI to produce a project Podcast video; art-inclined students turn disciplinary knowledge nodes into comic strips or interactive mini-games, thoroughly breaking through the framework of traditional paper-and-pencil assessments.' }
+            }
+          }
+        }
+      }
+    ];
+
+    const valueLetters = ["V", "A", "L", "U", "E¹", "E²", "E³", "E⁴"];
+    const morandiColors = ['#C5A3A3', '#A2B59F', '#93A8B6', '#BCAAA4', '#B5A8B9', '#CFC096', '#8C9E9D', '#D4B5A5'];
+
+    let currentLang = 'zh';
+    let activeValueIndex = 0;
+    let activeModalState = null;
+
+    function getLevelColor(level, isHover = false) {
+      if (level === 'R') return isHover ? '#718AA5' : '#8A9EB5';
+      if (level === 'A') return isHover ? '#689182' : '#7EA698';
+      return isHover ? '#B87A74' : '#CA8E88';
+    }
+
+    function formatText(obj, inline = false) {
+      if (currentLang === 'zh') return obj.zh;
+      if (currentLang === 'en') return obj.en;
+      if (inline) return `${obj.zh} <span class="opacity-80 text-xs sm:text-sm font-medium ml-1">(${obj.en})</span>`;
+      return `${obj.zh}<span class="block mt-1 text-xs sm:text-sm font-medium opacity-80 leading-snug">${obj.en}</span>`;
+    }
+
+    function renderStaticTexts() {
+      document.getElementById('header-title').innerHTML = formatText({ zh: 'VALUE 檢核模型', en: 'VALUE Evaluation Model' });
+      document.getElementById('header-subtitle').innerHTML = formatText({ zh: '課堂 AI 科技應用與學習檢核指標指南', en: 'Guide to AI & Tech Application and Learning Evaluation Indicators in the Classroom' });
+      document.getElementById('core-meaning-title').innerHTML = `<i data-lucide="sparkles" class="w-6 h-6 text-amber-400"></i><span>${formatText({ zh: 'VALUE 核心意涵', en: 'Core Meaning of VALUE' }, true)}</span>`;
+      document.getElementById('core-meaning-body').innerHTML = formatText({
+        zh: '本模型旨在幫助教育工作者<strong class="text-white bg-white/10 px-1.5 py-0.5 rounded mx-1">驗證檢核 (Validating)</strong> AI與科技 (AI &amp; Tech) 的課堂應用，確保所有設計皆能回歸<strong class="text-white bg-white/10 px-1.5 py-0.5 rounded mx-1">學習本位 (Learning)</strong>，關注真實教學場域的<strong class="text-white bg-white/10 px-1.5 py-0.5 rounded mx-1">課堂實用 (Utility)</strong>，並透過這八大面向，最終評估科技是否真正提升了學生的<strong class="text-white bg-white/10 px-1.5 py-0.5 rounded mx-1">學習效能 (Effectiveness)</strong>。',
+        en: 'This model aims to help educators <strong class="text-white bg-white/10 px-1.5 py-0.5 rounded mx-1">Validate</strong> the classroom application of AI &amp; Tech, ensuring all designs return to <strong class="text-white bg-white/10 px-1.5 py-0.5 rounded mx-1">Learning-centric</strong> approaches, focus on practical <strong class="text-white bg-white/10 px-1.5 py-0.5 rounded mx-1">Utility</strong> in real teaching scenarios, and ultimately evaluate whether technology has truly enhanced students\' learning <strong class="text-white bg-white/10 px-1.5 py-0.5 rounded mx-1">Effectiveness</strong> through these eight dimensions.'
+      });
+      document.getElementById('wheel-hint').innerHTML = formatText({ zh: 'V.A.L.U.E. 八大面向請點擊相關字母', en: 'Click the letters to view the 8 dimensions of V.A.L.U.E.' }, true);
+      document.getElementById('footer-note').innerHTML = formatText({
+        zh: '* 本模型核心概念與框架，部分改編與延伸自新加坡南洋理工大學國立教育學院 (NIE) 提出之 K.A.T. (Key Applications of Technology) 模型。',
+        en: '* The core concepts and framework of this model are partially adapted and extended from the K.A.T. (Key Applications of Technology) model proposed by the National Institute of Education (NIE), Nanyang Technological University, Singapore.'
+      });
+    }
+
+    function initStars() {
+      const disk = document.getElementById('starry-disk');
+      for (let i = 0; i < 36; i++) {
+        const star = document.createElement('div');
+        star.className = 'absolute bg-white rounded-full pointer-events-none';
+        const size = (Math.random() * 2 + 1).toFixed(1) + 'px';
+        star.style.left = (Math.random() * 100).toFixed(1) + '%';
+        star.style.top = (Math.random() * 100).toFixed(1) + '%';
+        star.style.width = size;
+        star.style.height = size;
+        star.style.animation = `twinkle ${(Math.random() * 3 + 2).toFixed(1)}s ease-in-out ${(Math.random() * 2).toFixed(1)}s infinite`;
+        disk.appendChild(star);
+      }
+    }
+
+    function renderWheel() {
+      const container = document.getElementById('wheel-container');
+      container.querySelectorAll('.wheel-node-btn').forEach(el => el.remove());
+
+      valueLetters.forEach((letter, index) => {
+        const angle = (index / 8) * 2 * Math.PI - Math.PI / 2;
+        const radiusPercent = 42;
+        const xPercent = Math.cos(angle) * radiusPercent;
+        const yPercent = Math.sin(angle) * radiusPercent;
+        const isActive = activeValueIndex === index;
+        const nodeColor = morandiColors[index];
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectWheelIndex(index);
+        btn.className = `wheel-node-btn absolute w-11 h-11 sm:w-14 sm:h-14 rounded-full flex items-center justify-center font-extrabold text-base sm:text-xl transition-all duration-300 z-40 cursor-pointer ${
+          isActive
+            ? 'ring-4 ring-offset-2 ring-offset-slate-950 shadow-[0_0_20px_rgba(0,240,255,0.5)] scale-125'
+            : 'shadow-lg border-2 border-white/25 hover:scale-110'
+        }`;
+        btn.style.left = `calc(50% + ${xPercent}%)`;
+        btn.style.top = `calc(50% + ${yPercent}%)`;
+        btn.style.transform = `translate(-50%, -50%) ${isActive ? 'scale(1.22)' : 'scale(1)'}`;
+        btn.style.backgroundColor = nodeColor;
+        btn.style.color = '#FFFFFF';
+        btn.style.textShadow = '0px 2px 4px rgba(0,0,0,0.3)';
+        btn.innerHTML = `<span class="relative z-10">${letter}</span>`;
+        container.appendChild(btn);
+      });
+
+      const currentItem = valueData[activeValueIndex];
+      const currentColor = morandiColors[activeValueIndex];
+      document.getElementById('pulse-ring').style.borderColor = currentColor;
+      const iconBox = document.getElementById('center-icon-box');
+      iconBox.style.backgroundColor = currentColor;
+      iconBox.innerHTML = `<i data-lucide="${currentItem.icon}" class="w-6 h-6 sm:w-8 sm:h-8"></i>`;
+      document.getElementById('center-title').innerHTML = formatText(currentItem.title);
+    }
+
+    function selectWheelIndex(index) {
+      activeValueIndex = index;
+      renderWheel();
+      lucide.createIcons();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cards-grid');
+      grid.innerHTML = valueData.map((item) => {
+        const color = morandiColors[item.id - 1];
+        return `
+          <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between border border-[#E3DFD9] group">
+            <div class="mb-6">
+              <div class="flex items-center gap-3.5 mb-4 pb-4 border-b border-[#F5F3F0]">
+                <div class="p-3 rounded-2xl shadow-inner shrink-0 transition-transform group-hover:scale-110" style="background-color: ${color}; color: #FFF;">
+                  <i data-lucide="${item.icon}" class="w-7 h-7"></i>
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold tracking-wide leading-snug" style="text-wrap: balance;">
+                  ${formatText(item.title)}
+                </h2>
+              </div>
+              <div class="flex items-start gap-2 mb-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0 mt-0.5" style="color: ${color};"></i>
+                <p class="text-sm sm:text-base font-bold tracking-wider" style="color: ${color};">
+                  ${formatText(item.subtitle)}
+                </p>
+              </div>
+              <p class="text-sm sm:text-base leading-relaxed text-stone-600 font-medium">
+                ${formatText(item.goal)}
+              </p>
+            </div>
+
+            <div class="flex gap-2.5 mt-auto pt-3">
+              ${['R', 'A', 'T'].map(level => `
+                <button
+                  type="button"
+                  onclick="openModal(${item.id}, '${level}')"
+                  class="flex-1 py-2.5 text-white font-bold text-base sm:text-lg rounded-xl transition-all hover:-translate-y-0.5 shadow-sm hover:shadow-md active:translate-y-0 cursor-pointer"
+                  style="background-color: ${getLevelColor(level)};"
+                  onmouseover="this.style.backgroundColor='${getLevelColor(level, true)}'"
+                  onmouseout="this.style.backgroundColor='${getLevelColor(level, false)}'"
+                >
+                  ${level}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openModal(itemId, levelStr) {
+      const dimension = valueData.find(d => d.id === itemId);
+      if (!dimension) return;
+      activeModalState = { itemId, levelStr };
+
+      const ratEntry = dimension.rat[levelStr];
+      document.getElementById('modal-header').style.backgroundColor = getLevelColor(levelStr);
+      document.getElementById('modal-title').innerHTML = `
+        <span>${formatText(dimension.title)}</span>
+        <span class="opacity-95 text-sm sm:text-base font-semibold px-3.5 py-1 bg-white/20 rounded-full shadow-inner inline-block">
+          ${formatText(ratEntry.label, true)}
+        </span>
+      `;
+      document.getElementById('modal-digital-heading').innerHTML = formatText({ zh: '數位科技', en: 'Digital Tech' }, true);
+      document.getElementById('modal-digital-body').innerHTML = formatText(ratEntry.digital);
+      document.getElementById('modal-ai-heading').innerHTML = formatText({ zh: 'AI 應用', en: 'AI Tech' }, true);
+      document.getElementById('modal-teacher-heading').innerHTML = formatText({ zh: '老師使用 AI', en: 'Teachers Using AI' }, true);
+      document.getElementById('modal-teacher-body').innerHTML = formatText(ratEntry.ai.teacher);
+      document.getElementById('modal-student-heading').innerHTML = formatText({ zh: '學生使用 AI', en: 'Students Using AI' }, true);
+      document.getElementById('modal-student-body').innerHTML = formatText(ratEntry.ai.student);
+      document.getElementById('modal-close-btn').innerHTML = formatText({ zh: '關閉', en: 'Close' }, true);
+
+      const modal = document.getElementById('rat-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('rat-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeModalState = null;
+    }
+
+    function setLang(newLang) {
+      currentLang = newLang;
+      ['zh', 'en', 'bi'].forEach(l => {
+        const btn = document.getElementById('btn-lang-' + l);
+        if (l === newLang) {
+          btn.classList.add('bg-white/25', 'text-white', 'shadow-md');
+          btn.classList.remove('text-slate-300', 'hover:bg-white/10');
+        } else {
+          btn.classList.remove('bg-white/25', 'text-white', 'shadow-md');
+          btn.classList.add('text-slate-300', 'hover:bg-white/10');
+        }
+      });
+
+      renderStaticTexts();
+      renderWheel();
+      renderCards();
+      if (activeModalState) {
+        openModal(activeModalState.itemId, activeModalState.levelStr);
+      } else {
+        lucide.createIcons();
+      }
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+    function toggleDesktopCollapse() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+      localStorage.setItem('sidebar-collapsed', sidebar.classList.contains('collapsed'));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('sidebar-collapsed') === 'true') {
+        document.getElementById('sidebar').classList.add('collapsed');
+      }
+      initStars();
+      renderStaticTexts();
+      renderWheel();
+      renderCards();
+      lucide.createIcons();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeModalState) closeModal();
+    });
+  </script>
+</body>
+</html>
