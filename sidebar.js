@@ -9,7 +9,8 @@ const menuItems = [
   { num: "05", title: "UbD 課程設計 AI 機器人", href: "https://notebook.google.com/notebook/ab7ad810-885a-42ac-a267-1ca75486aec1", external: true, fullTitle: "UbD 課程設計 AI 機器人（NotebookLM）" },
   { num: "06", title: "A1 說課海報 Prompt", href: "poster.html" },
   { num: "07", title: "VALUE 檢核模型", href: "value.html" },
-  { num: "08", title: "AI 素養四大領域架構", href: "literacy.html" }
+  { num: "08", title: "AI 素養四大領域架構", href: "literacy.html" },
+  { num: "09", title: "風格大全提示詞", href: "https://poe.com/preview/W7kBTrW2fNQHcuN0cOEQ", external: true, fullTitle: "風格大全提示詞（引用自陳佩英教授與 UNI 優履團隊）" }
 ];
 
 (function initSharedSidebar() {
