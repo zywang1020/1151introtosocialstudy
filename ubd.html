@@ -3,136 +3,79 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 教學與應用資源分享平台｜王正毅 Zheng-Yi Wang</title>
+  <title>UbD 社會領域課程設計｜AI 教學與應用資源分享平台</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Noto Sans TC', sans-serif;
-      background-color: #f8fafc;
-      color: #1e293b;
-    }
-    .tab-content {
-      display: none;
-      animation: fadeIn 0.25s ease-in-out;
-    }
-    .tab-content.active {
-      display: block;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    body { font-family: 'Noto Sans TC', sans-serif; background-color: #f8fafc; color: #1e293b; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col lg:flex-row">
 
-  <!-- 頂部導覽列 -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <!-- 網站標題 / Logo -->
-        <a href="#home" onclick="switchTab('home')" class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
-            AI
-          </div>
-          <div>
-            <span class="font-bold text-slate-900 text-lg tracking-tight block leading-none">AI 應用與教學資源庫</span>
-            <span class="text-xs text-slate-500">王正毅 Zheng-Yi Wang</span>
-          </div>
-        </a>
-
-        <!-- 桌面版分頁選單 -->
-        <nav id="desktop-nav" class="hidden md:flex space-x-1">
-          <button data-tab="home" onclick="switchTab('home')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium bg-indigo-50 text-indigo-700 transition">
-            演講總覽
-          </button>
-          <button data-tab="ubd" onclick="switchTab('ubd')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-            UbD 社會領域設計
-          </button>
-          <!-- [預留：新增分頁按鈕區] -->
-        </nav>
-
-        <!-- 手機版漢堡選單按鈕 -->
-        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- 手機版下拉選單 -->
-    <div id="mobile-nav" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
-      <button data-tab="home" onclick="switchTab('home'); toggleMobileMenu()" class="nav-btn block w-full text-left px-3 py-2 rounded-lg text-sm font-medium bg-indigo-50 text-indigo-700">
-        演講總覽
-      </button>
-      <button data-tab="ubd" onclick="switchTab('ubd'); toggleMobileMenu()" class="nav-btn block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">
-        UbD 社會領域設計
-      </button>
-      <!-- [預留：手機版新增分頁按鈕區] -->
-    </div>
+  <!-- 手機版頂部列 -->
+  <header class="lg:hidden bg-white border-b border-slate-200 sticky top-0 z-40 px-4 h-14 flex items-center justify-between shadow-sm">
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">AI</div>
+      <span class="font-bold text-slate-900 text-base tracking-tight">AI 應用與教學資源庫</span>
+    </a>
+    <button onclick="toggleSidebar()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
   </header>
 
-  <!-- 主要內容區 -->
-  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 z-40 hidden lg:hidden"></div>
 
-    <!-- ==================== 分頁 1：演講總覽 (home) ==================== -->
-    <section id="tab-home" class="tab-content active">
-      <!-- Hero 區塊 -->
-      <div class="bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-600 rounded-2xl p-8 sm:p-10 text-white shadow-md mb-8">
-        <div class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-medium mb-4">
-          115-1 社會領域概論 × AI 教學實作資源平台
+  <!-- 左側固定側邊選單 -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-transform duration-200 ease-in-out shadow-xl lg:shadow-none">
+    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">AI</div>
+        <div>
+          <span class="font-bold text-slate-900 text-base tracking-tight block leading-snug">AI 教學資源分享平台</span>
+          <span class="text-xs text-slate-500 block">115-1 社會領域概論</span>
         </div>
-        <h1 class="text-2xl sm:text-4xl font-bold mb-3 leading-tight">
-          生成式 AI 賦能：從社會領域課程設計到跨域實作
-        </h1>
-        <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed mb-6">
-          歡迎來到本次分享會的專屬資源平台！這裡整理了可直接複製使用的精選提示詞（Prompts）、UbD 逆向課程設計框架與延伸閱讀資料，歡迎在講座過程中隨時取用。
-        </p>
-        <div class="flex flex-wrap gap-3 text-xs sm:text-sm">
-          <span class="bg-white/15 px-3.5 py-1.5 rounded-lg flex items-center gap-1.5">
-            分享者：王正毅（國立臺灣師範大學 地理學系）
-          </span>
-          <a href="https://www.zhengyiwang.com" target="_blank" class="bg-white text-indigo-700 hover:bg-indigo-50 font-medium px-4 py-1.5 rounded-lg transition shadow-sm">
-            分享者個人網站 ↗
-          </a>
-        </div>
+      </a>
+      <button onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
+    </div>
+
+    <!-- 側邊分頁連結目錄 -->
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+      <div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">課程與資源目錄</div>
+
+      <a href="index.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">01</span>
+        <span>首頁：演講總覽</span>
+      </a>
+
+      <!-- 目前所在頁面：加上 bg-indigo-50 text-indigo-700 -->
+      <a href="ubd.html" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-indigo-50 text-indigo-700 transition">
+        <span class="w-6 h-6 rounded-md bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">02</span>
+        <span>UbD 社會領域課程設計</span>
+      </a>
+    </nav>
+
+    <!-- 講者名片 -->
+    <div class="p-4 border-t border-slate-100 bg-slate-50/70">
+      <div class="text-xs text-slate-600 mb-2">
+        <span class="font-bold text-slate-900 block text-sm">王正毅 Zheng-Yi Wang</span>
+        <span>國立臺灣師範大學 地理學系</span>
       </div>
+      <a href="https://www.zhengyiwang.com" target="_blank" class="inline-flex items-center justify-center w-full px-3 py-1.5 bg-white border border-slate-200 hover:border-indigo-300 hover:text-indigo-600 text-slate-700 text-xs font-medium rounded-lg transition">
+        前往講者個人網站 ↗
+      </a>
+    </div>
+  </aside>
 
-      <!-- 資源導覽卡片區 -->
-      <h2 class="text-lg font-bold text-slate-800 mb-4">資源分頁導覽</h2>
-      <div id="home-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-          <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold mb-3">
-            01
-          </div>
-          <h3 class="font-bold text-slate-900 mb-1">演講資訊與架構</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            目前所在頁面。點擊右側卡片可直接進入各主題實作分頁。
-          </p>
-        </div>
-
-        <div onclick="switchTab('ubd')" class="cursor-pointer bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md rounded-xl p-5 shadow-sm transition group">
-          <div class="w-10 h-10 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center font-bold mb-3 group-hover:bg-purple-600 group-hover:text-white transition">
-            02
-          </div>
-          <h3 class="font-bold text-slate-900 mb-1 group-hover:text-indigo-600 transition">AI 輔助 UbD 社會領域課程設計</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            導入 UNI 優履團隊五階段 Prompt 框架，對準十二年國教社會領域領綱與 VALUE 檢核模型。
-          </p>
-        </div>
-        <!-- [預留：首頁快速跳轉卡片區] -->
-      </div>
-    </section>
-
-    <!-- ==================== 分頁 2：UbD 社會領域課程設計 (ubd) ==================== -->
-    <section id="tab-ubd" class="tab-content">
+  <!-- 右側內容區 -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-8">
       <!-- 頂部引註聲明橫幅 -->
-      <div class="bg-amber-50 border-l-4 border-amber-500 text-amber-900 px-4 py-3 rounded-r-lg mb-6 text-xs sm:text-sm flex items-center gap-2 shadow-sm">
-        <span class="font-bold">⚠️ 智慧財產權引註：</span>
+      <div class="bg-amber-50 border-l-4 border-amber-500 text-amber-900 px-4 py-3 rounded-r-lg mb-6 text-xs sm:text-sm flex items-start sm:items-center gap-2 shadow-sm">
+        <span class="font-bold shrink-0">⚠️ 智慧財產權引註：</span>
         <span>本區 Prompt 模板引註自 <strong>UNI 優履團隊（國立臺灣師範大學陳佩英教授計畫團隊與優履團隊研發設計）</strong>，轉化適用於社會領域課程設計實作，使用與改作請保留出處引註。</span>
       </div>
 
@@ -142,9 +85,9 @@
           <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-bold">社會領域專屬版</span>
           <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-xs font-medium">歷史 × 地理 × 公民與社會</span>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
           AI 輔助 UbD 逆向課程設計（社會領域實作專區）
-        </h2>
+        </h1>
         <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
           請依序從 <strong>Step 0</strong> 開始，點擊各階段右上角的「一鍵複製 Prompt」，貼入您的 AI 助手（如 Gemini、ChatGPT 或 NotebookLM）中進行對話。每次僅執行一個階段，確認產出後再複製對話框末尾的線索進入下一階段。
         </p>
@@ -396,48 +339,20 @@
         </div>
 
       </div>
-    </section>
+    </main>
 
-    <!-- ==================== [預留：後續新增分頁內容區] ==================== -->
+    <footer class="bg-white border-t border-slate-200 mt-12">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+        <p>© 2026 王正毅 Zheng-Yi Wang. All rights reserved.</p>
+        <p>本網站用於學術與教育演講資源分享</p>
+      </div>
+    </footer>
+  </div>
 
-  </main>
-
-  <!-- 頁尾 -->
-  <footer class="bg-white border-t border-slate-200 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
-      <p>© 2026 王正毅 Zheng-Yi Wang. All rights reserved.</p>
-      <p>本網站用於學術與教育演講資源分享</p>
-    </div>
-  </footer>
-
-  <!-- 分頁切換與網址錨點控制腳本 -->
   <script>
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-content').forEach(el => {
-        el.classList.remove('active');
-      });
-
-      const targetTab = document.getElementById('tab-' + tabId) || document.getElementById('tab-home');
-      const activeId = targetTab.id.replace('tab-', '');
-      targetTab.classList.add('active');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.getAttribute('data-tab') === activeId) {
-          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
-          btn.classList.add('bg-indigo-50', 'text-indigo-700');
-        } else {
-          btn.classList.remove('bg-indigo-50', 'text-indigo-700');
-          btn.classList.add('text-slate-600', 'hover:bg-slate-100');
-        }
-      });
-
-      history.replaceState(null, null, '#' + activeId);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-nav');
-      menu.classList.toggle('hidden');
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
     }
 
     function copyText(elementId, btnEl) {
@@ -452,13 +367,6 @@
         }, 1800);
       });
     }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const hash = window.location.hash.replace('#', '');
-      if (hash) {
-        switchTab(hash);
-      }
-    });
   </script>
 </body>
 </html>
