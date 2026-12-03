@@ -10,104 +10,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Noto Sans TC', sans-serif; background-color: #f8fafc; color: #1e293b; }
-    @media (min-width: 1024px) {
-      #sidebar.collapsed { width: 5rem; }
-      #sidebar.collapsed .sidebar-text { display: none; }
-      #sidebar.collapsed .sidebar-header { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
-      #sidebar.collapsed .sidebar-brand { display: none; }
-      #sidebar.collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
-      #sidebar.collapsed #collapse-icon { transform: rotate(180deg); }
-    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
 
-  <!-- 手機版頂部列 -->
-  <header class="lg:hidden bg-white border-b border-slate-200 sticky top-0 z-40 px-4 h-14 flex items-center justify-between shadow-sm">
-    <a href="index.html" class="flex items-center gap-2">
-      <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">AI</div>
-      <span class="font-bold text-slate-900 text-base tracking-tight">12/18社會領域課程概論</span>
-    </a>
-    <button onclick="toggleMobileSidebar()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="開啟選單">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-      </svg>
-    </button>
-  </header>
-
-  <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/40 z-40 hidden lg:hidden"></div>
-
-  <!-- 左側可收合側邊選單 -->
-  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-all duration-200 ease-in-out shadow-xl lg:shadow-none shrink-0">
-    <div class="sidebar-header p-5 border-b border-slate-100 flex items-center justify-between">
-      <a href="index.html" class="sidebar-brand flex items-center gap-3 overflow-hidden">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">AI</div>
-        <div class="sidebar-text whitespace-nowrap">
-          <span class="font-bold text-slate-900 text-base tracking-tight block leading-snug">12/18社會領域課程概論</span>
-          <span class="text-xs text-slate-500 block">AI 教學資源分享平台</span>
-        </div>
-      </a>
-
-      <button onclick="toggleDesktopCollapse()" title="收合／展開側邊選單" class="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-slate-100 transition">
-        <svg id="collapse-icon" class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
-        </svg>
-      </button>
-
-      <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
-    </div>
-
-    <!-- 側邊分頁連結目錄 -->
-    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-      <div class="sidebar-text px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">課程與資源目錄</div>
-
-      <a href="index.html" title="首頁：演講總覽" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-indigo-50 text-indigo-700 transition">
-        <span class="w-6 h-6 rounded-md bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">01</span>
-        <span class="sidebar-text whitespace-nowrap">首頁：演講總覽</span>
-      </a>
-
-      <a href="ubd.html" title="UbD 社會領域課程設計" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">02</span>
-        <span class="sidebar-text whitespace-nowrap">UbD 社會領域課程設計</span>
-      </a>
-
-      <a href="tasks.html" title="表現任務靈感菜單" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">03</span>
-        <span class="sidebar-text whitespace-nowrap">表現任務靈感菜單</span>
-      </a>
-
-      <a href="https://poe.com/preview/tqoP7D3olmgSetahpN9v" target="_blank" rel="noopener noreferrer" title="遊戲化知識互動型錄（引用自優履團隊）" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-        <div class="flex items-center gap-3 overflow-hidden">
-          <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">04</span>
-          <span class="sidebar-text truncate">遊戲化知識互動型錄</span>
-        </div>
-        <span class="sidebar-text text-xs text-slate-400 shrink-0 ml-1">↗</span>
-      </a>
-
-      <a href="https://notebook.google.com/notebook/ab7ad810-885a-42ac-a267-1ca75486aec1" target="_blank" rel="noopener noreferrer" title="UbD 課程設計 AI 機器人（NotebookLM）" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-        <div class="flex items-center gap-3 overflow-hidden">
-          <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">05</span>
-          <span class="sidebar-text truncate">UbD 課程設計 AI 機器人</span>
-        </div>
-        <span class="sidebar-text text-xs text-slate-400 shrink-0 ml-1">↗</span>
-      </a>
-
-      <a href="poster.html" title="A1 說課海報生成 Prompt" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">06</span>
-        <span class="sidebar-text whitespace-nowrap">A1 說課海報 Prompt</span>
-      </a>
-
-      <a href="value.html" title="VALUE 檢核模型互動指南" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">07</span>
-        <span class="sidebar-text whitespace-nowrap">VALUE 檢核模型</span>
-      </a>
-
-      <a href="literacy.html" title="AI 素養四大領域架構" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">08</span>
-        <span class="sidebar-text whitespace-nowrap">AI 素養四大領域架構</span>
-      </a>
-    </nav>
-  </aside>
+  <!-- 自動載入全站共用側邊選單 -->
+  <script src="sidebar.js"></script>
 
   <!-- 右側內容區 -->
   <div class="flex-1 flex flex-col min-w-0">
@@ -198,21 +106,5 @@
     </footer>
   </div>
 
-  <script>
-    function toggleMobileSidebar() {
-      document.getElementById('sidebar').classList.toggle('-translate-x-full');
-      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
-    }
-    function toggleDesktopCollapse() {
-      const sidebar = document.getElementById('sidebar');
-      sidebar.classList.toggle('collapsed');
-      localStorage.setItem('sidebar-collapsed', sidebar.classList.contains('collapsed'));
-    }
-    window.addEventListener('DOMContentLoaded', () => {
-      if (localStorage.getItem('sidebar-collapsed') === 'true') {
-        document.getElementById('sidebar').classList.add('collapsed');
-      }
-    });
-  </script>
 </body>
 </html>
