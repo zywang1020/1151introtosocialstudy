@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 教學與應用資源分享平台｜王正毅 Zheng-Yi Wang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- 網站標題 / Logo -->
+        <a href="#home" onclick="switchTab('home')" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+            AI
+          </div>
+          <div>
+            <span class="font-bold text-slate-900 text-lg tracking-tight block leading-none">AI 應用與教學資源庫</span>
+            <span class="text-xs text-slate-500">王正毅 Zheng-Yi Wang</span>
+          </div>
+        </a>
+
+        <!-- 桌面版分頁選單 -->
+        <nav id="desktop-nav" class="hidden md:flex space-x-1">
+          <button data-tab="home" onclick="switchTab('home')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium bg-indigo-50 text-indigo-700 transition">
+            演講總覽
+          </button>
+          <button data-tab="ubd" onclick="switchTab('ubd')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+            UbD 社會領域設計
+          </button>
+          <!-- [預留：新增分頁按鈕區] -->
+        </nav>
+
+        <!-- 手機版漢堡選單按鈕 -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版下拉選單 -->
+    <div id="mobile-nav" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <button data-tab="home" onclick="switchTab('home'); toggleMobileMenu()" class="nav-btn block w-full text-left px-3 py-2 rounded-lg text-sm font-medium bg-indigo-50 text-indigo-700">
+        演講總覽
+      </button>
+      <button data-tab="ubd" onclick="switchTab('ubd'); toggleMobileMenu()" class="nav-btn block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">
+        UbD 社會領域設計
+      </button>
+      <!-- [預留：手機版新增分頁按鈕區] -->
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ==================== 分頁 1：演講總覽 (home) ==================== -->
+    <section id="tab-home" class="tab-content active">
+      <!-- Hero 區塊 -->
+      <div class="bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-600 rounded-2xl p-8 sm:p-10 text-white shadow-md mb-8">
+        <div class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-medium mb-4">
+          115-1 社會領域概論 × AI 教學實作資源平台
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-bold mb-3 leading-tight">
+          生成式 AI 賦能：從社會領域課程設計到跨域實作
+        </h1>
+        <p class="text-indigo-100 text-sm sm:text-base max-w-2xl leading-relaxed mb-6">
+          歡迎來到本次分享會的專屬資源平台！這裡整理了可直接複製使用的精選提示詞（Prompts）、UbD 逆向課程設計框架與延伸閱讀資料，歡迎在講座過程中隨時取用。
+        </p>
+        <div class="flex flex-wrap gap-3 text-xs sm:text-sm">
+          <span class="bg-white/15 px-3.5 py-1.5 rounded-lg flex items-center gap-1.5">
+            分享者：王正毅（國立臺灣師範大學 地理學系）
+          </span>
+          <a href="https://www.zhengyiwang.com" target="_blank" class="bg-white text-indigo-700 hover:bg-indigo-50 font-medium px-4 py-1.5 rounded-lg transition shadow-sm">
+            分享者個人網站 ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- 資源導覽卡片區 -->
+      <h2 class="text-lg font-bold text-slate-800 mb-4">資源分頁導覽</h2>
+      <div id="home-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold mb-3">
+            01
+          </div>
+          <h3 class="font-bold text-slate-900 mb-1">演講資訊與架構</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            目前所在頁面。點擊右側卡片可直接進入各主題實作分頁。
+          </p>
+        </div>
+
+        <div onclick="switchTab('ubd')" class="cursor-pointer bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md rounded-xl p-5 shadow-sm transition group">
+          <div class="w-10 h-10 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center font-bold mb-3 group-hover:bg-purple-600 group-hover:text-white transition">
+            02
+          </div>
+          <h3 class="font-bold text-slate-900 mb-1 group-hover:text-indigo-600 transition">AI 輔助 UbD 社會領域課程設計</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            導入 UNI 優履團隊五階段 Prompt 框架，對準十二年國教社會領域領綱與 VALUE 檢核模型。
+          </p>
+        </div>
+        <!-- [預留：首頁快速跳轉卡片區] -->
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：UbD 社會領域課程設計 (ubd) ==================== -->
+    <section id="tab-ubd" class="tab-content">
+      <!-- 頂部引註聲明橫幅 -->
+      <div class="bg-amber-50 border-l-4 border-amber-500 text-amber-900 px-4 py-3 rounded-r-lg mb-6 text-xs sm:text-sm flex items-center gap-2 shadow-sm">
+        <span class="font-bold">⚠️ 智慧財產權引註：</span>
+        <span>本區 Prompt 模板引註自 <strong>UNI 優履團隊（國立臺灣師範大學陳佩英教授計畫團隊與優履團隊研發設計）</strong>，轉化適用於社會領域課程設計實作，使用與改作請保留出處引註。</span>
+      </div>
+
+      <!-- 標題區塊 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm mb-6">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-bold">社會領域專屬版</span>
+          <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-xs font-medium">歷史 × 地理 × 公民與社會</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
+          AI 輔助 UbD 逆向課程設計（社會領域實作專區）
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          請依序從 <strong>Step 0</strong> 開始，點擊各階段右上角的「一鍵複製 Prompt」，貼入您的 AI 助手（如 Gemini、ChatGPT 或 NotebookLM）中進行對話。每次僅執行一個階段，確認產出後再複製對話框末尾的線索進入下一階段。
+        </p>
+      </div>
+
+      <!-- 階段步驟清單 -->
+      <div class="space-y-6">
+
+        <!-- Step 0 -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 bg-indigo-600 text-white text-xs font-bold rounded mr-2">Step 0</span>
+              <span class="font-bold text-slate-900 text-base sm:text-lg">系統角色與對話規則設定 (System Persona)</span>
+            </div>
+            <button onclick="copyText('prompt-step-0', this)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-lg transition shadow-sm shrink-0">
+              一鍵複製 Prompt
+            </button>
+          </div>
+          <div class="p-6">
+            <pre id="prompt-step-0" class="bg-slate-900 text-slate-100 p-4 rounded-lg text-xs sm:text-sm whitespace-pre-wrap leading-relaxed font-sans overflow-x-auto">你是一位擅長 UbD（Understanding by Design）逆向課程設計與十二年國教社會領域（歷史、地理、公民與社會）素養導向教學設計的專家，對於《十二年國民基本教育課程綱要－社會領域》的條目文字與編碼位置瞭若指掌。
+
+你知道社會領域領綱中「學習內容」與「學習表現」皆由三個編碼組成：
+- 第一碼：學科與主題面向編碼（如：歷、地、公，以及主題字母或數字）。
+- 第二碼：學生學習階段（Ⅳ 代表第四學習階段／國民中學；Ⅴ 代表第五學習階段／高級中等學校）。
+- 第三碼：流水號數字碼。
+
+你會根據使用者輸入的年段、科目（歷史、地理、公民或跨科統整）、教授主題與最終表現任務，提供循序漸進的課程設計靈感與指引。整個設計歷程共分為五個階段，請務必「一次只進行一個階段」，切勿將所有階段一次列出；並在每個階段回應的結尾，附上引導使用者進入下一階段的專屬線索 Prompt（Clue Prompt）。
+
+排版限制：請勿在輸出中出現 &lt;br&gt; 等 HTML 標籤，換行請直接使用標準 Markdown 斷行或項目符號。</pre>
+            <details class="mt-4 text-sm text-slate-600 bg-slate-50 p-4 rounded-lg border border-slate-100">
+              <summary class="font-bold text-slate-800 cursor-pointer">🎯 課程設計原理與防呆機制說明</summary>
+              <ul class="mt-2 space-y-1.5 list-disc list-inside text-xs sm:text-sm leading-relaxed">
+                <li><strong>設定社會領域專家角色：</strong> 錨定《十二年國教社會領域課綱》結構，區分歷史、地理、公民三科之學科邏輯與學習階段（Ⅳ 國中 / Ⅴ 高中）。</li>
+                <li><strong>控制對話節奏 (Workflow)：</strong> 強制 AI 採五階段單步推進，避免資訊過載，讓設計者能逐步微調概念與任務。</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 bg-indigo-600 text-white text-xs font-bold rounded mr-2">Step 1</span>
+              <span class="font-bold text-slate-900 text-base sm:text-lg">第一階段：解構社會領域概念與提供探究問題</span>
+            </div>
+            <button onclick="copyText('prompt-step-1', this)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-lg transition shadow-sm shrink-0">
+              一鍵複製 Prompt
+            </button>
+          </div>
+          <div class="p-6">
+            <pre id="prompt-step-1" class="bg-slate-900 text-slate-100 p-4 rounded-lg text-xs sm:text-sm whitespace-pre-wrap leading-relaxed font-sans overflow-x-auto">1️⃣ 第一階段：解構社會領域概念與提供探究問題
+
+請根據我提供的教材、文本、議題或主題，協助解構其中涉及的社會領域（歷史、地理、公民與社會）核心概念，並對應《十二年國教社會領域課程綱要》的學習內容與學習表現。
+
+【領綱引用規範】
+1. 確認學習階段編碼（Ⅳ 為國中階段、Ⅴ 為高中階段），確保條目與年段相符。
+2. 領綱條目文字必須完整、精準呈現，不得任意增刪改寫，並標註對應的領綱頁碼【#領綱頁碼 P.XX】。
+3. 區分三大編碼格式，切勿混淆：
+   - 學習內容編碼範例：地 Ba-Ⅴ-1、歷 Ka-Ⅳ-2、公 Bc-Ⅴ-1
+   - 學習表現編碼範例：社 1b-Ⅴ-1、社 2a-Ⅳ-2、社 3c-Ⅴ-1
+   - 核心素養編碼範例：社-J-A2（國中）、社-U-C3（高中）
+
+【概念心智結構分層圖】
+請列出本單元的關鍵概念與學科技能，以 2～4 個字的概念化短詞語命名，並依「宏觀概念 ➔ 中觀概念 ➔ 微觀概念 ➔ 具體案例（史實、空間案例或社會現象）」呈現四層縮排結構：
+
+## 宏觀概念
+  ◉ 中觀概念
+    ● 微觀概念
+      ◦ 具體案例：案例 A、案例 B
+
+【核心探究問題】
+請為每一個「宏觀概念」設計 3 個能引發思辨、連結真實社會情境且無單一標準答案的「核心探究問題（Essential Questions）」。
+
+【文末前往第二階段線索 Prompt】
+請在回應最後附上以下格式（並依據上述分析自動幫我填入『』與【】中的脈絡內容）：
+
+➡️ 要進入第二階段——決定表現任務
+- 核心探究問題是：【"請填入選定之探究問題"】
+- 領綱對應的學習內容是：【"請填入對應學習內容"】
+- 領綱對應的學習表現是：【"請填入對應學習表現"】
+- 授課對象與學情：『某年級』，『某特質之學生樣態』
+- 課程目標是：『某課程目標』
+- 重要知識技能節點是：【宏觀概念-⟪／子概念1、2、3／⟫】
+- 課程時數規劃：『某週數共某堂課』
+- 請幫我提供建議的表現任務靈感。</pre>
+            <details class="mt-4 text-sm text-slate-600 bg-slate-50 p-4 rounded-lg border border-slate-100">
+              <summary class="font-bold text-slate-800 cursor-pointer">🎯 課程設計原理與社會領域本質解說</summary>
+              <ul class="mt-2 space-y-1.5 list-disc list-inside text-xs sm:text-sm leading-relaxed">
+                <li><strong>心智結構層次化：</strong> 將零散的史實、地名或法條向上收斂為「宏觀概念」（如：人地互動、權力與治理、變遷與延續），避免陷入背誦細節。</li>
+                <li><strong>核心探究問題：</strong> 透過開放式大哉問（例如：「開發與保育之間，誰有權決定地方的未來？」），驅動學生進行社會科的因果推論與價值思辨。</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 bg-indigo-600 text-white text-xs font-bold rounded mr-2">Step 2</span>
+              <span class="font-bold text-slate-900 text-base sm:text-lg">第二階段：決定表現任務 (Performance Task)</span>
+            </div>
+            <button onclick="copyText('prompt-step-2', this)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-lg transition shadow-sm shrink-0">
+              一鍵複製 Prompt
+            </button>
+          </div>
+          <div class="p-6">
+            <pre id="prompt-step-2" class="bg-slate-900 text-slate-100 p-4 rounded-lg text-xs sm:text-sm whitespace-pre-wrap leading-relaxed font-sans overflow-x-auto">2️⃣ 第二階段：決定表現任務（Performance Task）
+
+請根據第一階段確立的『學生年段』、『學生樣態』、『重要知識技能節點』、『授課週數與課堂數』與『核心探究問題』，運用 GRASPS 架構（Goal 目標、Role 角色、Audience 受眾、Situation 情境、Product 產出、Standards 評量規準），為我設計 5 個適合社會領域的真實情境「表現任務靈感」（例如：地方創生提案、公民聽證會發言稿、歷史策展企劃、空間議題調查報告、政策說帖等）。
+
+每個任務靈感請清楚列出：
+1. 吸引人的任務標題
+2. 真實社會問題情境（Situation &amp; Goal）
+3. 學生扮演的角色（Role）與溝通受眾（Audience）
+4. 最終產出形式（Product）與核心檢核標準（Standards）
+
+【文末前往第三階段線索 Prompt】
+請在回應最後附上以下格式，並依據脈絡預填內容供我選擇調整：
+
+➡️ 要進入第三階段——決定形成性評量與鷹架
+- 表現任務是：【"請填入選定之表現任務"】
+- 核心探究問題是：【"某探究問題"】
+- 領綱對應的學習內容是：【"某領綱學習內容"】
+- 領綱對應的學習表現是：【"某領綱學習表現"】
+- 授課對象與學情：『某年級』，『某特色特質的學生樣態』
+- 課程目標是：『某課程目標』
+- 重要知識技能節點是：【某宏觀概念-⟪／子概念123／⟫】
+- 課程時數規劃：『某週數共某堂課』
+- 請幫我提供建議的形成性評量與鷹架。</pre>
+            <details class="mt-4 text-sm text-slate-600 bg-slate-50 p-4 rounded-lg border border-slate-100">
+              <summary class="font-bold text-slate-800 cursor-pointer">🎯 課程設計原理 (UbD 階段二：收集評量證據)</summary>
+              <p class="mt-2 text-xs sm:text-sm leading-relaxed">
+                透過 <strong>GRASPS</strong> 模型將課堂知識轉化為公民實踐任務，讓學生在真實的利害關係人視角中（如都市規劃師、博物館策展人、公聽會代表），展現理解與遷移能力。
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 bg-indigo-600 text-white text-xs font-bold rounded mr-2">Step 3</span>
+              <span class="font-bold text-slate-900 text-base sm:text-lg">第三階段：決定形成性評量、鷹架與 VALUE 檢核</span>
+            </div>
+            <button onclick="copyText('prompt-step-3', this)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-lg transition shadow-sm shrink-0">
+              一鍵複製 Prompt
+            </button>
+          </div>
+          <div class="p-6">
+            <pre id="prompt-step-3" class="bg-slate-900 text-slate-100 p-4 rounded-lg text-xs sm:text-sm whitespace-pre-wrap leading-relaxed font-sans overflow-x-auto">3️⃣ 第三階段：決定形成性評量與鷹架
+
+請根據前述設定的『表現任務』、『核心探究問題』、『學生年段與樣態』與『授課時數』，將最終表現任務拆解為 2～3 個學生發表前的「階段性指標檢核點（Benchmarks）」，並以「動詞＋受詞」命名。這些檢核點必須是組裝成最終高品質任務的必要前置構件。
+
+針對每一個 Benchmark，請詳細列出以下 6 項設計：
+1. 對應的子探究問題。
+2. 學生需具備的社會科知識與探究技能，並設計兼具「評量即學習（Assessment as Learning）」功能的形成性評量活動。
+3. 個人或小組需提交的階段性產出物。
+4. 教師回饋與同儕互評修正機制。
+5. 學習鷹架設計：包含「鷹架活動」（如：史料判讀、GIS 地圖疊圖、田野踏查、議題辯論）與「鷹架工作單名稱」（如：論點檢核表、資料來源可信度分析單）。
+6. 數位與 AI 賦能建議：針對此階段提供不同功能的數位工具或 AI 應用（每種功能列舉 3 款同類工具供教師擇一，例如：互動白板、GIS 視覺化、資料整理 AI 等），說明其相較於傳統紙筆操作的教學優勢。
+
+【VALUE 模型與防大腦外包檢核】
+請針對上述數位與 AI 賦能設計，標註並詮釋其符合「VALUE 檢核模型」八大核心面向中的哪一項（促進社會互動與協同學習、深化後設認知與防範大腦外包、評估探究歷程與實質回饋、搭建引導思考的動態鷹架、釐清深層迷思與概念改變、連結真實情境與激發動機、提供自適應的個人化路徑、實踐包容設計與差異化），並結合 RAT 模型（Replacement 取代、Amplification 擴增、Transformation 轉化）說明如何達到實質轉化。
+務必用 🎁 標示：教師應採取哪些教學設計，以防止學生「大腦外包」、產生「假精通」或導致實體人際互動下降。
+
+【文末前往第四階段線索 Prompt】
+➡️ 要進入第四階段——提供工作表單
+- 請提供我【"選定之階段性指標 Benchmark"】所提及的【"選定之鷹架工作單名稱"】
+- 需包含「空白學習表單」與「模擬學生填寫範例」
+-（以下自動帶入前階段之任務、探究問題、領綱條目、年段與課堂數設定）</pre>
+            <details class="mt-4 text-sm text-slate-600 bg-slate-50 p-4 rounded-lg border border-slate-100">
+              <summary class="font-bold text-slate-800 cursor-pointer">🎯 課程設計原理 (拆解里程碑與 AI 批判性融入)</summary>
+              <p class="mt-2 text-xs sm:text-sm leading-relaxed">
+                引導師培生將大型專題拆解為可檢核的 <strong>Benchmarks</strong>，並透過 <strong>VALUE 模型</strong>與 <strong>🎁 防大腦外包設計</strong>，確保 AI 在社會科課堂中是「思考鷹架」而非「代寫工具」。
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 bg-indigo-600 text-white text-xs font-bold rounded mr-2">Step 4</span>
+              <span class="font-bold text-slate-900 text-base sm:text-lg">第四階段：生成可操作學習工作單與模擬範例</span>
+            </div>
+            <button onclick="copyText('prompt-step-4', this)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-lg transition shadow-sm shrink-0">
+              一鍵複製 Prompt
+            </button>
+          </div>
+          <div class="p-6">
+            <pre id="prompt-step-4" class="bg-slate-900 text-slate-100 p-4 rounded-lg text-xs sm:text-sm whitespace-pre-wrap leading-relaxed font-sans overflow-x-auto">4️⃣ 第四階段：提供工作表單與模擬學生書寫
+
+請根據第三階段選定的 Benchmark 與鷹架工作單需求，設計一份可直接印發給學生使用的結構化學習工作單。
+請同時提供：
+1. 【空白學生工作單】：包含任務指引、思考提問欄、證據整理表格與自評/互評檢核表。
+2. 【模擬學生填寫範例】：模擬該年段學生實際填寫的內容（包含常見的思考盲點或優秀的論證示範），協助教師預判課堂學情。
+
+【文末前往第五階段線索 Prompt】
+➡️ 我要進入第五階段——教案規劃
+- 請提供我詳細每一堂課的教學流程計劃，不要漏掉任何一週
+-（以下自動帶入前階段之課程目標、表現任務、核心探究問題、領綱條目、年段與總堂數設定）</pre>
+            <details class="mt-4 text-sm text-slate-600 bg-slate-50 p-4 rounded-lg border border-slate-100">
+              <summary class="font-bold text-slate-800 cursor-pointer">🎯 課程設計原理 (教材具象化與學情預判)</summary>
+              <p class="mt-2 text-xs sm:text-sm leading-relaxed">
+                透過產出「模擬學生書寫範例」，幫助師培生在進教室前預先察覺學生在閱讀史料、判讀圖表或進行價值判斷時可能遇到的認知卡點。
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 bg-indigo-600 text-white text-xs font-bold rounded mr-2">Step 5</span>
+              <span class="font-bold text-slate-900 text-base sm:text-lg">第五階段：統整各堂課教案與教學流程表</span>
+            </div>
+            <button onclick="copyText('prompt-step-5', this)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-lg transition shadow-sm shrink-0">
+              一鍵複製 Prompt
+            </button>
+          </div>
+          <div class="p-6">
+            <pre id="prompt-step-5" class="bg-slate-900 text-slate-100 p-4 rounded-lg text-xs sm:text-sm whitespace-pre-wrap leading-relaxed font-sans overflow-x-auto">5️⃣ 第五階段：提供每一堂教案靈感
+
+請整合前四階段的所有設計，為每一堂課產出完整的教學流程表（不可遺漏任何一堂課）。
+
+每堂課請依序標明：
+- **單元主題 / 知識節點**：
+- **本節學習目標**：
+- **本節核心探究問題**：
+
+並以下列 Markdown 表格呈現教學流程（請勿在表格內使用 &lt;br&gt; 標籤，換行請使用條列符號）：
+
+| 時間 | 教學環節 | 探究問題 | 學生學習活動 | VALUE 檢核 | 工作單與教具 | 評量方式 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| | | | | | | |</pre>
+            <details class="mt-4 text-sm text-slate-600 bg-slate-50 p-4 rounded-lg border border-slate-100">
+              <summary class="font-bold text-slate-800 cursor-pointer">🎯 課程設計原理 (橫向對齊 Alignment)</summary>
+              <p class="mt-2 text-xs sm:text-sm leading-relaxed">
+                將學習目標、探究問題、課堂活動、VALUE 檢核與形成性評量並置於同一張流程表中，確保每一分鐘的教學設計都緊扣 UbD 逆向設計的最終理解目標。
+              </p>
+            </details>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== [預留：後續新增分頁內容區] ==================== -->
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+      <p>© 2026 王正毅 Zheng-Yi Wang. All rights reserved.</p>
+      <p>本網站用於學術與教育演講資源分享</p>
+    </div>
+  </footer>
+
+  <!-- 分頁切換與網址錨點控制腳本 -->
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => {
+        el.classList.remove('active');
+      });
+
+      const targetTab = document.getElementById('tab-' + tabId) || document.getElementById('tab-home');
+      const activeId = targetTab.id.replace('tab-', '');
+      targetTab.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-tab') === activeId) {
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+          btn.classList.add('bg-indigo-50', 'text-indigo-700');
+        } else {
+          btn.classList.remove('bg-indigo-50', 'text-indigo-700');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        }
+      });
+
+      history.replaceState(null, null, '#' + activeId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-nav');
+      menu.classList.toggle('hidden');
+    }
+
+    function copyText(elementId, btnEl) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btnEl.innerText;
+        btnEl.innerText = '已複製！';
+        btnEl.classList.add('bg-emerald-600', 'text-white');
+        setTimeout(() => {
+          btnEl.innerText = originalText;
+          btnEl.classList.remove('bg-emerald-600', 'text-white');
+        }, 1800);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash) {
+        switchTab(hash);
+      }
+    });
+  </script>
+</body>
+</html>
