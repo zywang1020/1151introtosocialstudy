@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>表現任務靈感菜單｜12/18社會領域課程概論</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans TC', sans-serif; background-color: #f8fafc; color: #1e293b; }
+    @media (min-width: 1024px) {
+      #sidebar.collapsed { width: 5rem; }
+      #sidebar.collapsed .sidebar-text { display: none; }
+      #sidebar.collapsed .sidebar-header { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
+      #sidebar.collapsed .sidebar-brand { display: none; }
+      #sidebar.collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+      #sidebar.collapsed #collapse-icon { transform: rotate(180deg); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- 手機版頂部列 -->
+  <header class="lg:hidden bg-white border-b border-slate-200 sticky top-0 z-40 px-4 h-14 flex items-center justify-between shadow-sm">
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">AI</div>
+      <span class="font-bold text-slate-900 text-base tracking-tight">12/18社會領域課程概論</span>
+    </a>
+    <button onclick="toggleMobileSidebar()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="開啟選單">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </header>
+
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/40 z-40 hidden lg:hidden"></div>
+
+  <!-- 左側可收合側邊選單 -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-all duration-200 ease-in-out shadow-xl lg:shadow-none shrink-0">
+    <div class="sidebar-header p-5 border-b border-slate-100 flex items-center justify-between">
+      <a href="index.html" class="sidebar-brand flex items-center gap-3 overflow-hidden">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">AI</div>
+        <div class="sidebar-text whitespace-nowrap">
+          <span class="font-bold text-slate-900 text-base tracking-tight block leading-snug">12/18社會領域課程概論</span>
+          <span class="text-xs text-slate-500 block">AI 教學資源分享平台</span>
+        </div>
+      </a>
+
+      <button onclick="toggleDesktopCollapse()" title="收合／展開側邊選單" class="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-slate-100 transition">
+        <svg id="collapse-icon" class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
+    </div>
+
+    <!-- 側邊分頁連結目錄 -->
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+      <div class="sidebar-text px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">課程與資源目錄</div>
+
+      <a href="index.html" title="首頁：演講總覽" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">01</span>
+        <span class="sidebar-text whitespace-nowrap">首頁：演講總覽</span>
+      </a>
+
+      <a href="ubd.html" title="UbD 社會領域課程設計" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">02</span>
+        <span class="sidebar-text whitespace-nowrap">UbD 社會領域課程設計</span>
+      </a>
+
+      <a href="tasks.html" title="表現任務靈感菜單" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-indigo-50 text-indigo-700 transition">
+        <span class="w-6 h-6 rounded-md bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">03</span>
+        <span class="sidebar-text whitespace-nowrap">表現任務靈感菜單</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- 右側內容區 -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-8">
+      <!-- 頂部引註聲明橫幅 -->
+      <div class="bg-amber-50 border-l-4 border-amber-500 text-amber-900 px-4 py-3 rounded-r-lg mb-6 text-xs sm:text-sm flex items-start sm:items-center gap-2 shadow-sm">
+        <span class="font-bold shrink-0">⚠️ 智慧財產權引註：</span>
+        <span>本區表現任務靈感菜單引註自 <strong>UNI 優履團隊（國立臺灣師範大學陳佩英教授計畫團隊與優履團隊研發設計）</strong>，使用與改作請保留出處引註。</span>
+      </div>
+
+      <!-- 標題區塊 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm mb-8">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-bold">UbD 階段二：評量證據</span>
+          <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-xs font-medium">GRASPS 任務產出形式庫</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
+          表現任務 (Performance Task) 靈感菜單
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          在 UbD 逆向設計中，我們希望學生透過完成一項複雜且具備真實社會情境的任務來展現其理解。以下為六大類表現任務形式清單，在進行 <strong>Step 2（決定表現任務）</strong> 時，可從中挑選最適合社會領域單元調性的產出形式。
+        </p>
+      </div>
+
+      <!-- 六大類表現任務卡片網格 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- 1. 書面文字產品 -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-blue-50/70 border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
+            <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+              書面文字產品
+            </h2>
+            <span class="text-xs text-blue-700 font-medium bg-blue-100 px-2 py-0.5 rounded">9 項形式</span>
+          </div>
+          <div class="p-5 flex-1">
+            <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside leading-relaxed">
+              <li>研究報告 / 小論文</li>
+              <li>信件 / 宣傳冊</li>
+              <li>腳本 / 劇本</li>
+              <li>社論 / 時事評論</li>
+              <li>書評 / 讀書心得</li>
+              <li>詩歌 / 散文 / 小說</li>
+              <li>應用文寫作 / 新聞寫作</li>
+              <li>報導文學 / 口述歷史寫作</li>
+              <li>日誌 (日記)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. 動態展演產品 -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-emerald-50/70 border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
+            <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              動態展演產品
+            </h2>
+            <span class="text-xs text-emerald-700 font-medium bg-emerald-100 px-2 py-0.5 rounded">9 項形式</span>
+          </div>
+          <div class="p-5 flex-1">
+            <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside leading-relaxed">
+              <li>演講 / 辯論 / 口頭答辯</li>
+              <li>現場新聞廣播</li>
+              <li>小組報告 / 個人口頭報告</li>
+              <li>戲劇展演 / 音樂劇</li>
+              <li>歌曲 / 舞蹈 / 肢體動作展示</li>
+              <li>模擬聯合國 / 模擬記者報導</li>
+              <li>運動技能操作或表演</li>
+              <li>政見發表 / 公聽會辯論會</li>
+              <li>企劃提案報告</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3. 多媒體與科技產品 -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-purple-50/70 border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
+            <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+              多媒體與科技產品
+            </h2>
+            <span class="text-xs text-purple-700 font-medium bg-purple-100 px-2 py-0.5 rounded">8 項形式</span>
+          </div>
+          <div class="p-5 flex-1">
+            <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside leading-relaxed">
+              <li>錄音 / Podcast</li>
+              <li>影片 / 動畫 / 微電影</li>
+              <li>拍攝紀錄片 / 各類廣告</li>
+              <li>網站 / 部落格</li>
+              <li>數位故事 / 數位漫畫</li>
+              <li>網路產品行銷或理念推廣</li>
+              <li>APP 或程式設計</li>
+              <li>桌上遊戲或電腦遊戲設計</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4. 視覺與設計產品 -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-rose-50/70 border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
+            <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+              視覺與設計產品
+            </h2>
+            <span class="text-xs text-rose-700 font-medium bg-rose-100 px-2 py-0.5 rounded">7 項形式</span>
+          </div>
+          <div class="p-5 flex-1">
+            <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside leading-relaxed">
+              <li>繪製設計圖 / 藍圖</li>
+              <li>繪畫 / 漫畫</li>
+              <li>平面設計 / 拼貼 / 剪貼簿</li>
+              <li>照片隨筆</li>
+              <li>設計圖表報告 / 時間軸 / 流程圖</li>
+              <li>廣告標題或文案設計</li>
+              <li>藝術創作理念說明</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 5. 模型與建構產品 -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-amber-50/70 border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
+            <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+              模型與建構產品
+            </h2>
+            <span class="text-xs text-amber-800 font-medium bg-amber-100 px-2 py-0.5 rounded">7 項形式</span>
+          </div>
+          <div class="p-5 flex-1">
+            <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside leading-relaxed">
+              <li>模型製作與建構性產品</li>
+              <li>小比例模型</li>
+              <li>商品 / 發明品</li>
+              <li>建構設備 / 機器 / 車輛</li>
+              <li>科學儀器</li>
+              <li>博物館展覽 / 組裝結構 / 花園</li>
+              <li>各類創意產品設計與製造</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 6. 規劃與行動計畫 -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-cyan-50/70 border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
+            <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-cyan-600"></span>
+              規劃與行動計畫
+            </h2>
+            <span class="text-xs text-cyan-800 font-medium bg-cyan-100 px-2 py-0.5 rounded">10 項形式</span>
+          </div>
+          <div class="p-5 flex-1">
+            <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside leading-relaxed">
+              <li>規劃式報告產品</li>
+              <li>政策建言書 / 提案報告</li>
+              <li>商業計劃書 / 培訓手冊</li>
+              <li>各類發明或改造計畫</li>
+              <li>估價報告 / 評估報告 / SWOT分析</li>
+              <li>成長計畫</li>
+              <li>活動策辦 (成果發表/比賽/公益活動/營隊/旅遊)</li>
+              <li>導覽介紹</li>
+              <li>科學實驗操作、構想</li>
+              <li>推銷宣傳 / 經營(網路)社群</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-12">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+        <p>© 2026 王正毅 Zheng-Yi Wang. All rights reserved.</p>
+        <p>本網站用於課堂與教育演講資源分享</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMobileSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+    function toggleDesktopCollapse() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+      localStorage.setItem('sidebar-collapsed', sidebar.classList.contains('collapsed'));
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('sidebar-collapsed') === 'true') {
+        document.getElementById('sidebar').classList.add('collapsed');
+      }
+    });
+  </script>
+</body>
+</html>
