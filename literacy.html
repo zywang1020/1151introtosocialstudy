@@ -11,14 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Noto Sans TC', sans-serif; background-color: #f2efe9; color: #3d3935; }
-    @media (min-width: 1024px) {
-      #sidebar.collapsed { width: 5rem; }
-      #sidebar.collapsed .sidebar-text { display: none; }
-      #sidebar.collapsed .sidebar-header { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
-      #sidebar.collapsed .sidebar-brand { display: none; }
-      #sidebar.collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
-      #sidebar.collapsed #collapse-icon { transform: rotate(180deg); }
-    }
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -28,92 +20,7 @@
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
 
-  <!-- 手機版頂部列 -->
-  <header class="lg:hidden bg-white border-b border-slate-200 sticky top-0 z-40 px-4 h-14 flex items-center justify-between shadow-sm">
-    <a href="index.html" class="flex items-center gap-2">
-      <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">AI</div>
-      <span class="font-bold text-slate-900 text-base tracking-tight">12/18社會領域課程概論</span>
-    </a>
-    <button onclick="toggleMobileSidebar()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="開啟選單">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-      </svg>
-    </button>
-  </header>
-
-  <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/40 z-40 hidden lg:hidden"></div>
-
-  <!-- 左側可收合側邊選單 -->
-  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-all duration-200 ease-in-out shadow-xl lg:shadow-none shrink-0">
-    <div class="sidebar-header p-5 border-b border-slate-100 flex items-center justify-between">
-      <a href="index.html" class="sidebar-brand flex items-center gap-3 overflow-hidden">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">AI</div>
-        <div class="sidebar-text whitespace-nowrap">
-          <span class="font-bold text-slate-900 text-base tracking-tight block leading-snug">12/18社會領域課程概論</span>
-          <span class="text-xs text-slate-500 block">AI 教學資源分享平台</span>
-        </div>
-      </a>
-
-      <button onclick="toggleDesktopCollapse()" title="收合／展開側邊選單" class="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-slate-100 transition">
-        <svg id="collapse-icon" class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
-        </svg>
-      </button>
-
-      <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">✕</button>
-    </div>
-
-    <!-- 側邊分頁連結目錄 -->
-    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-      <div class="sidebar-text px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">課程與資源目錄</div>
-
-      <a href="index.html" title="首頁：演講總覽" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">01</span>
-        <span class="sidebar-text whitespace-nowrap">首頁：演講總覽</span>
-      </a>
-
-      <a href="ubd.html" title="UbD 社會領域課程設計" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">02</span>
-        <span class="sidebar-text whitespace-nowrap">UbD 社會領域課程設計</span>
-      </a>
-
-      <a href="tasks.html" title="表現任務靈感菜單" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">03</span>
-        <span class="sidebar-text whitespace-nowrap">表現任務靈感菜單</span>
-      </a>
-
-      <a href="https://poe.com/preview/tqoP7D3olmgSetahpN9v" target="_blank" rel="noopener noreferrer" title="遊戲化知識互動型錄（引用自優履團隊）" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-        <div class="flex items-center gap-3 overflow-hidden">
-          <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">04</span>
-          <span class="sidebar-text truncate">遊戲化知識互動型錄</span>
-        </div>
-        <span class="sidebar-text text-xs text-slate-400 shrink-0 ml-1">↗</span>
-      </a>
-
-      <a href="https://notebook.google.com/notebook/ab7ad810-885a-42ac-a267-1ca75486aec1" target="_blank" rel="noopener noreferrer" title="UbD 課程設計 AI 機器人（NotebookLM）" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-        <div class="flex items-center gap-3 overflow-hidden">
-          <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">05</span>
-          <span class="sidebar-text truncate">UbD 課程設計 AI 機器人</span>
-        </div>
-        <span class="sidebar-text text-xs text-slate-400 shrink-0 ml-1">↗</span>
-      </a>
-
-      <a href="poster.html" title="A1 說課海報生成 Prompt" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">06</span>
-        <span class="sidebar-text whitespace-nowrap">A1 說課海報 Prompt</span>
-      </a>
-
-      <a href="value.html" title="VALUE 檢核模型互動指南" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
-        <span class="w-6 h-6 rounded-md bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">07</span>
-        <span class="sidebar-text whitespace-nowrap">VALUE 檢核模型</span>
-      </a>
-
-      <a href="literacy.html" title="AI 素養四大領域架構" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-indigo-50 text-indigo-700 transition">
-        <span class="w-6 h-6 rounded-md bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">08</span>
-        <span class="sidebar-text whitespace-nowrap">AI 素養四大領域架構</span>
-      </a>
-    </nav>
-  </aside>
+  <script src="sidebar.js"></script>
 
   <!-- 右側內容區 -->
   <div class="flex-1 flex flex-col min-w-0 pb-12">
@@ -134,12 +41,9 @@
 
     <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex-grow">
 
-      <!-- 1. AI 學習要素指標導航區塊 (Knowledge / Skills / Attitudes) -->
+      <!-- 1. AI 學習要素指標導航區塊 -->
       <div class="mb-12 bg-white rounded-2xl shadow-sm border border-[#e6e2db] overflow-hidden">
-        <!-- 頂部分頁按鈕 -->
         <div id="indicator-tabs" class="flex flex-col sm:flex-row border-b border-[#e6e2db] bg-[#fbf9f6]"></div>
-
-        <!-- 指標內容顯示區 -->
         <div id="indicator-content" class="p-6 md:p-8 bg-white"></div>
       </div>
 
@@ -150,10 +54,10 @@
         <div class="h-px bg-[#d4cdc4] flex-1"></div>
       </div>
 
-      <!-- 2. 四大領域選擇卡片 (Domain Selection) -->
+      <!-- 2. 四大領域選擇卡片 -->
       <div id="domain-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-10"></div>
 
-      <!-- 3. 能力指標列表 (Competences & 3 Levels) -->
+      <!-- 3. 能力指標列表 -->
       <div id="competences-section"></div>
 
     </main>
@@ -187,7 +91,6 @@
 
   <script>
     const tagDefinitions = {
-      // Knowledge (知識)
       "Knowledge: 1.1": "AI 不是人類。AI 系統使用演算法結合逐步程序與統計推論（例如權重與偏差）來處理資料、偵測模式，並根據機率生成輸出。",
       "Knowledge: 1.2": "機器透過推論如何回應其訓練資料中的模式及接收到的新資訊來「學習」。它們在執行時具有不同程度的自主性、適應性與準確性。這些輸出可以是影響實體或虛擬環境的預測、內容或建議。",
       "Knowledge: 1.3": "生成式 AI 使用機率來生成跨越多種模態（如文字、音訊、視覺）的進階輸出，但缺乏真實的人類理解與意圖。",
@@ -206,7 +109,6 @@
       "Knowledge: 4.2": "應理解、審查和規範 AI 系統，以確保其使用能為個人和社會帶來最大利益並將傷害降至最低。",
       "Knowledge: 4.3": "負責任且符合倫理的 AI 設計包含公平性、透明度、可解釋性、問責制、尊重隱私和合法合規。",
 
-      // Skills (技能)
       "Skills: Critical Thinking": "批判性思考 (Critical Thinking)：評估 AI 的使用與 AI 生成的內容的準確性、公平性與偏見，以做出明智且符合倫理的決策。這包含質疑資訊來源、驗證輸出，並反思自己的使用意圖。",
       "Skills: Collaboration": "協作 (Collaboration)：透過清晰溝通、提供回饋及引導共同任務來指導與 AI 的互動。這包括反覆使用 AI，並持續借助同儕或老師的觀點來進行倫理推理與發揮創造力。",
       "Skills: Creativity": "創造力 (Creativity)：使用 AI 來建立和反思原創想法，或探索新的想法。將 AI 視為激發靈感和尋求回饋的工具，並處理所有權與原創性的倫理問題。",
@@ -215,7 +117,6 @@
       "Skills: Communication": "溝通 (Communication)：以促進透明度、避免擬人化並鼓勵負責任使用的方式描述 AI 運作原理。學習者能向他人解釋 AI 系統的目的，並解決對 AI 的誤解。",
       "Skills: Self and Social Awareness": "自我與社會覺察 (Self and Social Awareness)：認識 AI 如何影響個人選擇、人際關係與社群，並反思其對社會與環境的更廣泛影響。思考誰是受益者或受害者，建立心理韌性並倡導負責任的使用。",
 
-      // Attitudes (態度)
       "Attitudes: Reflective": "反思 (Reflective)：學習者質疑圍繞 AI 使用的假設與敘事，以確定 AI 可能如何融入自己的生活。他們批判性地評估 AI 工具與輸出，衡量機會與風險。",
       "Attitudes: Responsible": "負責任 (Responsible)：學習者仔細思考他們如何使用 AI，並體認到必須對自己的選擇負責。他們考慮行為的預期與非預期影響，致力於防止對他人和環境造成傷害。",
       "Attitudes: Curious": "好奇 (Curious)：學習者渴望探索目前 AI 能做什麼與不能做什麼，以及未來可能的發展。他們想了解 AI 的影響，將學習視為持續的過程並樂於嘗試。",
@@ -745,20 +646,7 @@
       modal.classList.remove('flex');
     }
 
-    function toggleMobileSidebar() {
-      document.getElementById('sidebar').classList.toggle('-translate-x-full');
-      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
-    }
-    function toggleDesktopCollapse() {
-      const sidebar = document.getElementById('sidebar');
-      sidebar.classList.toggle('collapsed');
-      localStorage.setItem('sidebar-collapsed', sidebar.classList.contains('collapsed'));
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
-      if (localStorage.getItem('sidebar-collapsed') === 'true') {
-        document.getElementById('sidebar').classList.add('collapsed');
-      }
       renderIndicators();
       renderDomainCards();
       renderCompetences();
