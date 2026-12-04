@@ -1,8 +1,7 @@
 // ==================== 全站共用側邊選單與入口密碼鎖 (sidebar.js) ====================
 
-// 【密碼設定區】
-const PASSWORD_HASH = "a7ba28a21f45ed30574a987b863e37c0108174159a8e61e4b301980bf4024f50"; // 對應密碼: 1151social
-const AUTH_STORAGE_KEY = "site_unlocked_1151social";
+const PASSWORD_HASH = "96a71411d11be0f8be3a6701a4a2cf877e393377176158f3ba3f28f4bf897387";
+const AUTH_STORAGE_KEY = "site_unlocked_1151";
 
 // 【選單設定區】
 const menuItems = [
@@ -26,7 +25,6 @@ async function sha256(message) {
 }
 
 (function initGateAndSidebar() {
-  // 1. 注入基礎樣式（含未解鎖前隱藏主內容的保護樣式）
   const style = document.createElement("style");
   style.textContent = `
     body.locked-site > *:not(#auth-gate-overlay) {
@@ -43,7 +41,6 @@ async function sha256(message) {
   `;
   document.head.appendChild(style);
 
-  // 2. 檢查是否已解鎖
   const isUnlocked = sessionStorage.getItem(AUTH_STORAGE_KEY) === PASSWORD_HASH;
 
   if (!isUnlocked) {
