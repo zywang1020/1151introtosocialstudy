@@ -1,7 +1,6 @@
 // ==================== 全站共用側邊選單與入口密碼鎖 (sidebar.js) ====================
 
 // 【密碼設定區】
-// 目前設定密碼為：1151social
 const PASSWORD_HASH = "a7ba28a21f45ed30574a987b863e37c0108174159a8e61e4b301980bf4024f50"; // 對應密碼: 1151social
 const AUTH_STORAGE_KEY = "site_unlocked_1151social";
 
