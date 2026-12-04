@@ -1,6 +1,11 @@
-// ==================== 全站共用側邊選單設定檔 (sidebar.js) ====================
-// 未來要新增、修改或刪除分頁連結，只需編輯下方的 menuItems 陣列即可，全站會自動同步！
+// ==================== 全站共用側邊選單與入口密碼鎖 (sidebar.js) ====================
 
+// 【密碼設定區】
+// 目前設定密碼為：1151social
+const PASSWORD_HASH = "a7ba28a21f45ed30574a987b863e37c0108174159a8e61e4b301980bf4024f50"; // 對應密碼: 1151social
+const AUTH_STORAGE_KEY = "site_unlocked_1151social";
+
+// 【選單設定區】
 const menuItems = [
   { num: "01", title: "首頁：演講總覽", href: "index.html" },
   { num: "02", title: "UbD 社會領域課程設計", href: "ubd.html" },
@@ -13,9 +18,21 @@ const menuItems = [
   { num: "09", title: "風格大全提示詞", href: "https://poe.com/preview/W7kBTrW2fNQHcuN0cOEQ", external: true, fullTitle: "風格大全提示詞（引用自陳佩英教授與 UNI 優履團隊）" }
 ];
 
-(function initSharedSidebar() {
+// 將輸入字串轉為 SHA-256 雜湊
+async function sha256(message) {
+  const msgBuffer = new TextEncoder().encode(message.trim());
+  const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+(function initGateAndSidebar() {
+  // 1. 注入基礎樣式（含未解鎖前隱藏主內容的保護樣式）
   const style = document.createElement("style");
   style.textContent = `
+    body.locked-site > *:not(#auth-gate-overlay) {
+      display: none !important;
+    }
     @media (min-width: 1024px) {
       #sidebar.collapsed { width: 5rem; }
       #sidebar.collapsed .sidebar-text { display: none; }
@@ -26,6 +43,75 @@ const menuItems = [
     }
   `;
   document.head.appendChild(style);
+
+  // 2. 檢查是否已解鎖
+  const isUnlocked = sessionStorage.getItem(AUTH_STORAGE_KEY) === PASSWORD_HASH;
+
+  if (!isUnlocked) {
+    document.body.classList.add("locked-site");
+    const gateHTML = `
+      <div id="auth-gate-overlay" class="fixed inset-0 z-[9999] bg-slate-900 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-7 sm:p-8 text-center border border-slate-200">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-bold text-2xl mx-auto mb-4 shadow-md">
+            AI
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mb-1">
+            12/18社會領域課程概論
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 mb-6">
+            AI 教學資源分享平台｜請輸入課堂通行密碼以存取資源
+          </p>
+
+          <form id="auth-gate-form" class="space-y-4 text-left">
+            <div>
+              <label for="site-passcode" class="block text-xs font-bold text-slate-700 mb-1.5">通行密碼</label>
+              <input
+                id="site-passcode"
+                type="password"
+                autocomplete="off"
+                placeholder="請輸入密碼..."
+                autofocus
+                class="w-full px-4 py-3 border border-slate-300 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+              />
+            </div>
+            <p id="auth-error-msg" class="hidden text-xs font-bold text-rose-600">
+              ⚠️ 密碼錯誤，請確認後再試一次。
+            </p>
+            <button
+              type="submit"
+              class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm sm:text-base transition shadow-sm cursor-pointer"
+            >
+              驗證並進入平台
+            </button>
+          </form>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML("afterbegin", gateHTML);
+
+    document.getElementById("auth-gate-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inputVal = document.getElementById("site-passcode").value;
+      const hashedInput = await sha256(inputVal);
+      if (hashedInput === PASSWORD_HASH) {
+        sessionStorage.setItem(AUTH_STORAGE_KEY, PASSWORD_HASH);
+        document.getElementById("auth-gate-overlay").remove();
+        document.body.classList.remove("locked-site");
+        renderSidebar();
+      } else {
+        const errEl = document.getElementById("auth-error-msg");
+        errEl.classList.remove("hidden");
+        document.getElementById("site-passcode").value = "";
+        document.getElementById("site-passcode").focus();
+      }
+    });
+  } else {
+    renderSidebar();
+  }
+})();
+
+function renderSidebar() {
+  if (document.getElementById("sidebar")) return;
 
   const path = window.location.pathname;
   const currentPage = path.substring(path.lastIndexOf("/") + 1) || "index.html";
@@ -107,7 +193,7 @@ const menuItems = [
   if (localStorage.getItem("sidebar-collapsed") === "true") {
     document.getElementById("sidebar").classList.add("collapsed");
   }
-})();
+}
 
 window.toggleMobileSidebar = function () {
   document.getElementById("sidebar").classList.toggle("-translate-x-full");
