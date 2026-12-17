@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>時區互動遊戲 Prompt｜12/18社會領域課程概論</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans TC', sans-serif; background-color: #f8fafc; color: #1e293b; }
+    .ver-panel { display: none; animation: fadeIn 0.2s ease-in-out; }
+    .ver-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <script src="sidebar.js"></script>
+
+  <!-- 右側內容區 -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-8">
+
+      <!-- 標題區塊 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm mb-6">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-3 py-1 bg-cyan-100 text-cyan-800 rounded-full text-xs font-bold">國中地理互動遊戲範例</span>
+          <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-xs font-medium">全球時區與時差特訓</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
+          全球時區與時差特訓：AI 遊戲開發 Prompt
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          本頁提供兩套實作提示詞模板：<strong>「完整版（GitHub Pages + Firebase 即時儀表板）」</strong>適合正式課堂部署與紀錄學生成績；<strong>「Gemini Canvas 精簡版」</strong>適合現場快速生成並即時預覽互動模擬。
+        </p>
+
+        <!-- 版本切換標籤 -->
+        <div class="flex flex-wrap gap-2 mt-5 pt-5 border-t border-slate-100">
+          <button onclick="switchVersion('full', this)" class="ver-tab px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition cursor-pointer">
+            完整版（GitHub + Firebase）
+          </button>
+          <button onclick="switchVersion('canvas', this)" class="ver-tab px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+            Gemini Canvas 版（快速預覽）
+          </button>
+        </div>
+      </div>
+
+      <!-- 版本一：完整版 -->
+      <section id="panel-full" class="ver-panel active">
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 bg-indigo-600 text-white text-xs font-bold rounded mr-2">完整版</span>
+              <span class="font-bold text-slate-900 text-base sm:text-lg">GitHub Pages + Firebase Firestore 即時雲端版</span>
+            </div>
+            <button onclick="copyText('prompt-full', this)" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-lg transition shadow-sm shrink-0 cursor-pointer">
+              一鍵複製 Prompt
+            </button>
+          </div>
+          <div class="p-6">
+            <div class="bg-indigo-50 border border-indigo-200 text-indigo-950 rounded-lg px-4 py-3 mb-4 text-xs sm:text-sm leading-relaxed">
+              <strong>💡 使用說明：</strong>產出後會是一份獨立的 <code>index.html</code>，內含學生登入、四關 HTML5 Canvas 科學模擬儀、自動計時與嘗試次數紀錄，以及隱藏式教師即時儀表板。貼入你自己的 <code>firebaseConfig</code> 金鑰後即可部署到 GitHub Pages。
+            </div>
+            <pre id="prompt-full" class="bg-slate-900 text-slate-100 p-4 rounded-lg text-xs sm:text-sm whitespace-pre-wrap leading-relaxed font-sans overflow-x-auto">【角色人設】
+你是一位專業的資訊軟體開發工程師，擅長根據業主（我）提供的資料進行遊戲軟體開發。請以專業工程師的標準，確保程式碼結構嚴謹、無語法錯誤、互動流暢，並完整實作所有需求。
+
+【開發任務】
+請幫我撰寫一個單一檔案（index.html）的國中地理互動闖關網頁遊戲，主題為「全球時區與時差特訓（國中地理 1 上・認識位置與地圖）」。請務必輸出完整、可直接部署於 GitHub Pages 執行的 HTML 程式碼，不要省略任何函式或區塊。
+
+【技術規格與視覺風格】
+1. 前端框架：使用 Tailwind CSS CDN、Font Awesome 6 CDN、Google Fonts（Noto Sans TC 與 Inter）。
+2. 視覺風格：深色宇宙星空漸層背景（附星空微粒效果）、玻璃擬態卡片（glass-card）、霓虹發光按鈕、自訂青藍色拉桿，並支援電腦與手機響應式排版。
+3. 密碼輸入防干擾：所有代碼與密碼欄位皆使用 type="text" 搭配 autocomplete="off"（教師密碼欄位以 CSS -webkit-text-security: disc 遮罩），避免觸發瀏覽器密碼管理員彈窗。
+4. 固定頁尾：頁面最下方固定顯示「(Ｃ) 2026 Zheng-Yi Wang，請尊重智慧財產權」。
+
+【四大畫面與核心功能】
+1. 學生登入畫面（loginView）：
+  - 左上角配置低調的「教師後台」按鈕。
+  - 登入卡片包含「姓名 / 座號」與「教室專屬代碼（預設驗證密碼為 1234）」輸入欄位、錯誤提示區、以及「雲端狀態（雲端已連線／離線展示模式）」標籤。
+  - 驗證通過後開始計時（MM:SS），進入闖關畫面。
+
+2. 互動闖關畫面（gameView，共 4 關）：
+  - 頂部固定導覽列（HUD）：顯示特訓員姓名、關卡進度條（1/4～4/4）與即時碼表計時器。
+  - 每關包含三大區塊：「觀念解說卡（含本關嘗試次數）」、「互動式 HTML5 Canvas 科學模擬儀（含專屬控制面板）」與「隨堂實戰測驗（3 選 1，答對才解鎖下一關，並記錄每關嘗試次數）」。
+  - 四關教學內容、Canvas 視覺與測驗題目如下：
+    - 第 1 關｜地球自轉與日出順序：
+      - Canvas：北極上空俯視地球（右側太陽光、右晝左夜、逆時針自轉），標示倫敦（0°）與臺北（120°E）位置；右側繪製臺北與倫敦的「雙類比時鐘（含日夜太陽／月亮圖示與數位時間）」。
+      - 控制項：暫停／播放自轉按鈕、倫敦 UTC 時間拉桿、下方即時數位時鐘卡片。
+      - 測驗：問臺北（120°E）與倫敦（0°）誰先看到日出、時間誰較快（正解：臺北先看到日出，臺北時間較快）。
+    - 第 2 關｜全球 24 時區與格林威治標準時間（GMT）：
+      - Canvas：繪製簡化世界大陸輪廓與全球 24 個時區網格（-12 至 +12），以虛線標示 0° 本初經線，高亮標示臺灣 GMT+8，並有一條可隨拉桿移動的青色經度掃描線，上方顯示即時經度、時區與中央經線。
+      - 控制項：經度掃描拉桿（-180° 至 +180°）、「定位臺灣 (120°E)」快捷按鈕，以及即時數值卡片（掃描經度、所屬時區、若 GMT=12:00 時的當地時間）。
+      - 測驗：問全球每幾度劃分一時區、臺灣（120°E～122°E）屬哪一時區（正解：每 15 度一時區，臺灣屬 GMT+8）。
+    - 第 3 關｜時差計算實戰——往東加、往西減：
+      - Canvas：上半部繪製世界大陸輪廓與雙城市弧形連線，標示時差（如 +1 小時、往東加）；下半部繪製兩城市的「雙類比時鐘（含日夜圖示、數位時間與前一天／同一天／隔天標示）」。
+      - 控制項：4 組城市配對切換按鈕（臺北↔東京、臺北↔倫敦、倫敦↔舊金山、臺北↔河內）與基準城市小時拉桿（0～23）。
+      - 測驗：小明玩日本手遊，臺灣晚上 11:00 時日本剛好午夜 12:00，問日本（GMT+9）比臺灣（GMT+8）快或慢幾小時（正解：日本比臺灣快 1 小時）。
+    - 第 4 關｜國際換日線與跨年大挑戰（180° 經線）：
+      - Canvas：以太平洋為中心繪製世界大陸輪廓，中央以紅色虛線繪製彎曲的 180° 國際換日線，左右分區標示「東半球（東經 E）｜1 月 1 日」與「西半球（西經 W）｜12 月 31 日」，並有飛機動畫橫越換日線，底部即時顯示日期變化結果。
+      - 控制項：「向東飛越換日線（東經→西經）」與「向西飛越換日線（西經→東經）」動畫按鈕與狀態顯示。
+      - 測驗（會考素養題）：小雅在澳洲雪梨（151°E）看完 1 月 1 日跨年煙火後，搭機向東越過國際換日線飛往西半球（160°W），日期應如何調整（正解：日期減一天，回到 12 月 31 日）。
+
+3. 結算與雲端上傳畫面（resultView）：
+  - 顯示特訓員姓名、總耗時（秒）、以及第 1～4 關各關嘗試次數卡片（1 次命中顯示綠色，2 次以上顯示紅色）。
+  - 自動將紀錄上傳至 Firebase Firestore 的 `student_records` 集合，欄位包含：`name`、`totalSeconds`、`attempts`（長度 4 的陣列）、`createdAtMs`（Date.now()）、`timestamp`（serverTimestamp()）、`submittedAtText`（zh-TW 本地時間字串）。
+  - 顯示上傳狀態；若失敗需顯示具體錯誤代碼（err.code）並提供「重試上傳」按鈕。下方附「換人挑戰」按鈕重新整理頁面。
+
+4. 隱藏式教師雲端儀表板（teacherView + teacherModal）：
+  - 點擊「教師後台」跳出密碼驗證彈窗（教師密碼固定為 `zywang`）。
+  - 驗證通過後使用 Firebase v11 Modular SDK 的 `onSnapshot` 即時監聽 `student_records` 集合，並在前端依 `createdAtMs` 由新到舊排序（避免 serverTimestamp 延遲造成剛交卷看不到資料）。
+  - 顯示總交卷人數與完整表格：交卷時間、姓名／座號、總耗時（秒）、第 1～4 關嘗試次數（1 次綠色徽章、2 次以上紅色徽章），並提供「返回登入」按鈕（返回時解除監聽）。
+
+【Firebase 串接設定】
+- 使用 Firebase v11.0.2 ES Module CDN（`firebase-app.js` 與 `firebase-firestore.js`）。
+- 在 `&lt;script type="module"&gt;` 頂端預留 `firebaseConfig` 物件位置並加上清楚註解，方便我直接貼入自己的 Firebase 專案金鑰。</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 版本二：Gemini Canvas 版 -->
+      <section id="panel-canvas" class="ver-panel">
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 bg-emerald-600 text-white text-xs font-bold rounded mr-2">Canvas 版</span>
+              <span class="font-bold text-slate-900 text-base sm:text-lg">Gemini Canvas 單檔即時預覽版（免設定 Firebase）</span>
+            </div>
+            <button onclick="copyText('prompt-canvas', this)" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium rounded-lg transition shadow-sm shrink-0 cursor-pointer">
+              一鍵複製 Prompt
+            </button>
+          </div>
+          <div class="p-6">
+            <div class="bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-lg px-4 py-3 mb-4 text-xs sm:text-sm leading-relaxed">
+              <strong>💡 使用說明：</strong>此版本專為 <strong>Gemini Canvas</strong> 設計，移除需要外部金鑰的 Firebase 雲端資料庫與後台登入，改用瀏覽器記憶體紀錄闖關成績，貼進 Gemini Canvas 後即可直接點開右側視窗遊玩與演示。
+            </div>
+            <pre id="prompt-canvas" class="bg-slate-900 text-slate-100 p-4 rounded-lg text-xs sm:text-sm whitespace-pre-wrap leading-relaxed font-sans overflow-x-auto">請用單一 HTML 檔案幫我製作一個適合在 Gemini Canvas 即時預覽的國中地理互動闖關遊戲：「全球時區與時差特訓（國中地理 1 上・認識位置與地圖）」。
+
+【視覺與技術需求】
+1. 使用 Tailwind CSS CDN、Font Awesome 6 CDN、Google Fonts（Noto Sans TC 與 Inter）。
+2. 深色宇宙星空漸層背景、玻璃擬態卡片、霓虹發光按鈕與青藍色滑桿，支援電腦與手機響應式排版。
+3. 不需串接 Firebase 或外部後端，改在前端記憶體記錄玩家姓名、總耗時與每關嘗試次數。
+4. 頁面底部顯示「(Ｃ) 2026 Zheng-Yi Wang，請尊重智慧財產權」。
+
+【畫面與四關互動內容】
+1. 簡潔開場畫面：輸入學生姓名／座號後點擊「開始特訓」，即啟動計時器（MM:SS）進入關卡。
+2. 闖關畫面（共 4 關，頂部顯示姓名、進度條 1/4～4/4 與即時碼表）：
+   每關包含「觀念解說卡」、「互動式 HTML5 Canvas 模擬儀」與「3 選 1 隨堂測驗（答對解鎖下一關，並記錄嘗試次數）」：
+   - 第 1 關｜地球自轉與日出順序：
+     - 北極俯視地球（右晝左夜、逆時針自轉），標示倫敦（0°）與臺北（120°E），搭配雙類比時鐘與 UTC 時間拉桿、播放／暫停按鈕。
+     - 測驗：臺北與倫敦誰先看到日出、時間誰較快（正解：臺北先看到日出，臺北時間較快）。
+   - 第 2 關｜全球 24 時區與格林威治標準時間（GMT）：
+     - 簡化世界地圖與 24 時區網格（-12 至 +12），虛線標示 0° 本初經線，高亮臺灣 GMT+8，附可拖曳經度掃描線拉桿與「定位臺灣 (120°E)」按鈕。
+     - 測驗：全球每幾度一時區、臺灣屬哪一時區（正解：每 15 度一時區，臺灣屬 GMT+8）。
+   - 第 3 關｜時差計算實戰——往東加、往西減：
+     - 世界地圖雙城市連線弧線＋雙類比時鐘（顯示前一天／同一天／隔天），可切換 4 組城市配對（臺北↔東京、臺北↔倫敦、倫敦↔舊金山、臺北↔河內）與基準小時拉桿。
+     - 測驗：臺灣晚上 11:00 時日本午夜 12:00，日本（GMT+9）比臺灣（GMT+8）快或慢幾小時（正解：日本比臺灣快 1 小時）。
+   - 第 4 關｜國際換日線與跨年大挑戰（180° 經線）：
+     - 以太平洋為中心繪製紅色虛線 180° 國際換日線，搭配「向東飛越」與「向西飛越」飛機動畫與日期變化提示。
+     - 測驗：從雪梨（151°E）於 1 月 1 日向東飛越換日線至 160°W，日期應如何調整（正解：日期減一天，回到 12 月 31 日）。
+3. 結算畫面：顯示姓名、總耗時（秒）與第 1～4 關嘗試次數卡片（1 次命中綠色、2 次以上紅色），附「重新挑戰」按鈕。</pre>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-12">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+        <p>© 2026 王正毅 Zheng-Yi Wang. All rights reserved.</p>
+        <p>本網站用於課堂與教育演講資源分享</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function switchVersion(versionId, btnEl) {
+      document.querySelectorAll('.ver-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + versionId).classList.add('active');
+
+      document.querySelectorAll('.ver-tab').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+      });
+      btnEl.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+      btnEl.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+    }
+
+    function copyText(elementId, btnEl) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btnEl.innerText;
+        btnEl.innerText = '已複製！';
+        btnEl.classList.add('bg-emerald-600', 'text-white');
+        setTimeout(() => {
+          btnEl.innerText = originalText;
+          btnEl.classList.remove('bg-emerald-600', 'text-white');
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
