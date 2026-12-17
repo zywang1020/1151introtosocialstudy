@@ -1,3 +1,22 @@
+// ==================== 全站共用 Favicon 設定 ====================
+(function setFavicon() {
+  const svgIcon = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="16" fill="#4f46e5"/>
+      <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+            font-family="sans-serif" font-weight="bold" font-size="28" fill="#ffffff">
+        AI
+      </text>
+    </svg>
+  `.trim();
+
+  const link = document.createElement("link");
+  link.rel = "icon";
+  link.type = "image/svg+xml";
+  link.href = "data:image/svg+xml," + encodeURIComponent(svgIcon);
+  document.head.appendChild(link);
+})();
+
 // ==================== 全站共用側邊選單設定檔 (sidebar.js) ====================
 // 未來要新增、修改或刪除分頁連結，只需編輯下方的 menuItems 陣列即可，全站會自動同步！
 
@@ -10,9 +29,9 @@ const menuItems = [
   { num: "06", title: "A1 說課海報 Prompt", href: "poster.html" },
   { num: "07", title: "VALUE 檢核模型", href: "value.html" },
   { num: "08", title: "AI 素養四大領域架構", href: "literacy.html" },
-  { num: "09", title: "風格大全提示詞", href: "https://poe.com/preview/W7kBTrW2fNQHcuN0cOEQ", external: true, fullTitle: "風格大全提示詞（引用自陳佩英教授與 UNI 優履團隊）" }
-];
+  { num: "09", title: "風格大全提示詞", href: "https://poe.com/preview/W7kBTrW2fNQHcuN0cOEQ", external: true, fullTitle: "風格大全提示詞（引用自陳佩英教授與 UNI 優履團隊）" },
   { num: "10", title: "時區互動遊戲 Prompt", href: "timezone-prompt.html", fullTitle: "全球時區與時差特訓：完整版 & Gemini Canvas Prompt" }
+];
 
 (function initSharedSidebar() {
   const style = document.createElement("style");
