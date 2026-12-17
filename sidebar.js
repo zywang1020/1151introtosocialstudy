@@ -12,6 +12,7 @@ const menuItems = [
   { num: "08", title: "AI 素養四大領域架構", href: "literacy.html" },
   { num: "09", title: "風格大全提示詞", href: "https://poe.com/preview/W7kBTrW2fNQHcuN0cOEQ", external: true, fullTitle: "風格大全提示詞（引用自陳佩英教授與 UNI 優履團隊）" }
 ];
+  { num: "10", title: "時區互動遊戲 Prompt", href: "timezone-prompt.html", fullTitle: "全球時區與時差特訓：完整版 & Gemini Canvas Prompt" }
 
 (function initSharedSidebar() {
   const style = document.createElement("style");
